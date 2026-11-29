@@ -842,6 +842,7 @@ body.locked{overflow:hidden}
 .seal--wo{--sa:#6EE7B7;--sb:#059669}
 .seal--te{--sa:#FFB347;--sb:#E2531A}
 .seal--sp{--sa:#7DD3FC;--sb:#2563EB}
+.seal--ge{--sa:#C4B5FD;--sb:#7C3AED}
 .seal-core{position:relative;z-index:1;width:58%;height:58%;border-radius:50%;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(120% 120% at 30% 20%,#2A4677 0%,#0E1A30 70%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.35),0 10px 24px -10px rgba(10,19,36,.7);
