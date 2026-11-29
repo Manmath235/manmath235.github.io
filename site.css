@@ -840,6 +840,9 @@ body.locked{overflow:hidden}
 .seal{--sa:#FF9F1C;--sb:#F26B1D;--size:96px;position:relative;display:inline-grid;place-items:center;width:var(--size);height:var(--size);flex:none}
 .seal--hitch{--sa:#FFB347;--sb:#F26B1D}
 .seal--wo{--sa:#6EE7B7;--sb:#059669}
+.seal--dl{--sa:#FDA4AF;--sb:#E11D48}
+.seal--gs{--sa:#67E8F9;--sb:#0891B2}
+.seal--e2p{--sa:#FDE047;--sb:#DC2626}
 .seal--te{--sa:#FFB347;--sb:#E2531A}
 .seal--sp{--sa:#7DD3FC;--sb:#2563EB}
 .seal--ge{--sa:#C4B5FD;--sb:#7C3AED}
