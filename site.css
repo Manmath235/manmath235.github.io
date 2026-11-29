@@ -826,3 +826,78 @@ body.locked{overflow:hidden}
   .hero-cta .btn--icon{flex:0 0 48px;padding:0}
 }
 @media (max-width:380px){.hero-cta .btn{padding:0 12px;font-size:.86rem;gap:7px}.hero-cta .btn--icon{padding:0}}
+
+/* =========================================================
+   Brand seals: logo placeholders
+   Two kinds:
+   - .seal--orbit  : product seal. The name runs around a slowly turning ring;
+                     the mark sits in a glass core. Sits on the seam of a card.
+   - .seal--tenure : employer seal. The ring is a progress arc showing how much
+                     of the career was spent there (filled by site.js).
+   To use a real logo later, replace <b class="seal-mono">..</b> inside
+   .seal-core with <img src="assets/logos/NAME.svg" alt="">.
+   ========================================================= */
+.seal{--sa:#FF9F1C;--sb:#F26B1D;--size:96px;position:relative;display:inline-grid;place-items:center;width:var(--size);height:var(--size);flex:none}
+.seal--hitch{--sa:#FFB347;--sb:#F26B1D}
+.seal--wo{--sa:#6EE7B7;--sb:#059669}
+.seal--te{--sa:#FFB347;--sb:#E2531A}
+.seal--sp{--sa:#7DD3FC;--sb:#2563EB}
+.seal-core{position:relative;z-index:1;width:58%;height:58%;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(120% 120% at 30% 20%,#2A4677 0%,#0E1A30 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -6px 12px rgba(0,0,0,.35),0 10px 24px -10px rgba(10,19,36,.7);
+  transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.seal-core::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 45%)}
+.seal-core img{width:72%;height:72%;object-fit:contain}
+.seal-mono{font-weight:800;letter-spacing:-.04em;line-height:1;font-size:calc(var(--size) * .2);
+  background:linear-gradient(140deg,var(--sa),var(--sb));-webkit-background-clip:text;background-clip:text;color:transparent}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* orbit ring (product) */
+.seal--orbit::before{content:"";position:absolute;inset:3%;border-radius:50%;
+  background:rgba(10,19,36,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 18px 36px -16px rgba(10,19,36,.75)}
+.seal--orbit::after{content:"";position:absolute;inset:3%;border-radius:50%;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from 0deg,var(--sa),transparent 30%,var(--sb) 55%,transparent 80%,var(--sa));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:sealSpin 9s linear infinite}
+.seal-ring{animation:sealSpin 28s linear infinite}
+.seal-ring text{font-family:var(--mono);font-size:9.2px;font-weight:700;letter-spacing:.06em;fill:rgba(255,255,255,.82)}
+.proj:hover .seal-core,.feature:hover .seal-core{transform:scale(1.1) rotate(-6deg)}
+.proj:hover .seal-ring,.feature:hover .seal-ring{animation-duration:10s}
+@keyframes sealSpin{to{transform:rotate(360deg)}}
+
+/* placement: on the seam between cover and body */
+.proj-body,.feature-body{position:relative}
+.proj .seal--orbit{--size:104px;position:absolute;right:16px;top:calc(var(--size) / -2);z-index:5}
+.proj .seal--orbit + .proj-meta{padding-right:calc(var(--size) - 4px)}
+.feature .seal--orbit{--size:112px;position:absolute;left:calc(var(--size) / -2);top:clamp(26px,4vw,48px);z-index:5}
+@media (min-width:961px){.feature-body{padding-left:calc(clamp(26px,4vw,48px) + 52px)}}
+.sheet-in{position:relative}
+.sheet-in > .seal--orbit{--size:116px;position:absolute;right:clamp(18px,4vw,40px);top:-58px;z-index:3}
+.sheet-in > .seal--orbit ~ .eyebrow{padding-right:120px}
+@media (max-width:960px){
+  .feature .seal--orbit{--size:96px;left:auto;right:18px;top:-48px}
+  .feature .seal--orbit + .proj-meta{padding-right:96px}
+}
+@media (max-width:640px){
+  .sheet-in > .seal--orbit{--size:92px;top:-46px}
+  .sheet-in > .seal--orbit ~ .eyebrow{padding-right:96px}
+}
+
+/* tenure ring (employer) */
+.seal--tenure{--p:0}
+.seal--tenure .trk{fill:none;stroke:var(--line);stroke-width:5}
+.seal--tenure .arc{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:var(--p) 100;
+  transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray 1.6s cubic-bezier(.2,.8,.2,1)}
+.seal--tenure .tick{fill:var(--sb)}
+.seal-wrap,.xp-mini .seal-row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.seal-cap{display:block;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+.seal-cap b{display:block;font-family:var(--display);font-size:1.05rem;letter-spacing:-.01em;text-transform:none;color:var(--ink);font-weight:800}
+.xp .seal--tenure{--size:84px}
+.xp-mini .seal--tenure{--size:62px}
+.xp-mini .seal--tenure .seal-mono{font-size:15px}
+@media (prefers-reduced-motion:reduce){
+  .seal-ring,.seal--orbit::after{animation:none}
+  .seal--tenure .arc{transition:none}
+}

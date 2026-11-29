@@ -103,6 +103,42 @@
     });
   });
 
+
+  /* ---------- BRAND SEALS (logo placeholders) ---------- */
+  var sealN = 0, NS = 'http://www.w3.org/2000/svg';
+  function ym(v){ if(v === 'now'){ var d = new Date(); return d.getFullYear()*12 + d.getMonth(); } var a = v.split('-'); return (+a[0])*12 + (+a[1]-1); }
+  function dur(m){ var y = Math.floor(m/12), r = m%12, out = [];
+    if(y) out.push(y + (y > 1 ? ' yrs' : ' yr')); if(r) out.push(r + (r > 1 ? ' mos' : ' mo')); return out.join(' ') || '1 mo'; }
+  function buildSeals(root){
+    (root || document).querySelectorAll('.seal[data-ring]:not([data-built])').forEach(function(el){
+      var id = 'sealp' + (++sealN);
+      el.insertAdjacentHTML('afterbegin', '<svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="' + id +
+        '" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#' + id +
+        '" textLength="292" lengthAdjust="spacing">' + el.getAttribute('data-ring') + '</textPath></text></svg>');
+      el.setAttribute('data-built', '');
+    });
+    var start = ym(document.documentElement.getAttribute('data-career-start') || '2023-03'), now = ym('now'), total = Math.max(1, now - start);
+    (root || document).querySelectorAll('.seal--tenure:not([data-built])').forEach(function(el){
+      var gid = 'sealg' + (++sealN), from = ym(el.getAttribute('data-from')), to = ym(el.getAttribute('data-to') || 'now');
+      var months = Math.max(1, to - from), pct = Math.min(100, Math.round(months / total * 100));
+      el.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="' + gid +
+        '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sa)"/><stop offset="1" style="stop-color:var(--sb)"/></linearGradient></defs>' +
+        '<circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45" pathLength="100" stroke="url(#' + gid + ')"/></svg>');
+      el.setAttribute('data-built', '');
+      el.setAttribute('title', dur(months) + ', ' + pct + '% of my career so far');
+      var cap = el.parentNode.querySelector('.seal-cap');
+      if(cap) cap.innerHTML = '<b>' + dur(months) + '</b>' + pct + '% of my career';
+      el._pct = pct;
+      if(RM || !('IntersectionObserver' in window)) el.style.setProperty('--p', pct);
+      else sealIO.observe(el);
+    });
+  }
+  var sealIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ var el = e.target; setTimeout(function(){ el.style.setProperty('--p', el._pct); }, 250); sealIO.unobserve(el); } });
+  }, {threshold:.5}) : null;
+  window.buildSeals = buildSeals;
+  buildSeals();
+
   /* ---------- CASE-STUDY SHEET ---------- */
   var ovl = document.getElementById('sheet');
   if(ovl){
@@ -115,6 +151,7 @@
       body.innerHTML = '';
       body.appendChild(tpl.content.cloneNode(true));
       paintIcons(body);
+      buildSeals(body);
       var h = body.querySelector('h2'); title.textContent = h ? h.textContent : '';
       ovl.classList.add('open'); ovl.setAttribute('aria-hidden','false');
       document.body.classList.add('locked');
