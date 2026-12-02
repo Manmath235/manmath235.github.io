@@ -107,8 +107,6 @@
   /* ---------- BRAND SEALS (logo placeholders) ---------- */
   var sealN = 0, NS = 'http://www.w3.org/2000/svg';
   function ym(v){ if(v === 'now'){ var d = new Date(); return d.getFullYear()*12 + d.getMonth(); } var a = v.split('-'); return (+a[0])*12 + (+a[1]-1); }
-  function dur(m){ var y = Math.floor(m/12), r = m%12, out = [];
-    if(y) out.push(y + (y > 1 ? ' yrs' : ' yr')); if(r) out.push(r + (r > 1 ? ' mos' : ' mo')); return out.join(' ') || '1 mo'; }
   function buildSeals(root){
     (root || document).querySelectorAll('.seal[data-ring]:not([data-built])').forEach(function(el){
       var id = 'sealp' + (++sealN);
@@ -125,9 +123,6 @@
         '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sa)"/><stop offset="1" style="stop-color:var(--sb)"/></linearGradient></defs>' +
         '<circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45" pathLength="100" stroke="url(#' + gid + ')"/></svg>');
       el.setAttribute('data-built', '');
-      el.setAttribute('title', dur(months) + ', ' + pct + '% of my career so far');
-      var cap = el.parentNode.querySelector('.seal-cap');
-      if(cap) cap.innerHTML = '<b>' + dur(months) + '</b>' + pct + '% of my career';
       el._pct = pct;
       if(RM || !('IntersectionObserver' in window)) el.style.setProperty('--p', pct);
       else sealIO.observe(el);
