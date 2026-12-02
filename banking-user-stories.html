@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="theme.js"></script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -718,6 +719,11 @@
   .module-block { animation: fadeSlide 0.4s ease both; }
 </style>
 <style>@media(max-width:600px){.data-table{display:block;max-width:100%;overflow-x:auto}}</style>
+<style id="dark-theme">/* Dark theme (set by theme.js) */
+:root[data-theme="dark"]{color-scheme:dark;--bg-base:#070D1A;--bg-surface:#0D182C;--bg-card:#0D182C;--bg-card-hover:#13223D;--bg-elevated:#13223D;--border:rgba(255,255,255,.11);--border-bright:rgba(255,255,255,.25);--accent-blue:#8FB0FF;--accent-cyan:#8FB0FF;--accent-gold:#FF8A3D;--accent-green:#8FB0FF;--accent-red:#FF8A3D;--accent-purple:#8FB0FF;--text-primary:#E8ECF4;--text-secondary:#C4CDDB;--text-muted:#97A3B8;--tag-high-bg:rgba(143,176,255,.14);--tag-high-txt:#8FB0FF;--tag-medium-bg:rgba(255,138,61,.14);--tag-medium-txt:#FF8A3D;--tag-low-bg:rgba(143,176,255,.1);--tag-low-txt:#8FB0FF}
+
+[data-theme="dark"] .logo-icon{background:linear-gradient(135deg,#2F5BD3,#1D3A6E)}
+</style>
 </head>
 <body>
 

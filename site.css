@@ -916,3 +916,61 @@ body.locked{overflow:hidden}
 .vid-pill{position:absolute;right:14px;top:14px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 8px;border-radius:999px;
   background:rgba(6,12,24,.8);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.01em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .vid-pill .ico{width:13px;height:13px;color:#FF9F1C}
+
+/* =========================================================
+   Dark theme (set by theme.js: data-theme="dark" on <html>)
+   ========================================================= */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#070D1A;
+  --surface:#0D182C;
+  --surface-2:#0B1527;
+  --line:rgba(255,255,255,.10);
+  --line-2:rgba(255,255,255,.07);
+  --ink:#E8ECF4;
+  --ink-2:#C4CDDB;
+  --muted:#97A3B8;
+  --orange-ink:#FFA552;
+  --orange-soft:rgba(245,122,30,.13);
+  --glass-light-bg:rgba(255,255,255,.04);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.3),0 2px 8px rgba(0,0,0,.25);
+  --shadow:0 2px 6px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.7);
+  --spec:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.04));
+}
+[data-theme="dark"] ::selection{background:rgba(245,122,30,.4);color:#fff}
+/* buttons that were "ink" (navy) become light in dark mode */
+[data-theme="dark"] .btn--dark,[data-theme="dark"] .skip,[data-theme="dark"] .filter[aria-pressed="true"],
+[data-theme="dark"] .proj:hover .go,[data-theme="dark"] .next:hover .go,[data-theme="dark"] .sheet-x:hover,
+[data-theme="dark"] .mb-msg.me,[data-theme="dark"] .mb-gpt{color:#0E1729}
+[data-theme="dark"] .filter[aria-pressed="true"] span{background:rgba(14,23,41,.12);color:#0E1729}
+[data-theme="dark"] .filters.glass-light .filter[aria-pressed="true"]{box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+/* glass cards */
+[data-theme="dark"] .value,[data-theme="dark"] .xp,[data-theme="dark"] .comp:not(.core),[data-theme="dark"] .tool-group,
+[data-theme="dark"] .cert,[data-theme="dark"] .edu,[data-theme="dark"] .post,[data-theme="dark"] .proj,
+[data-theme="dark"] .light-metrics .metric-card{background:var(--glass-light-bg);border-color:var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 14px 34px -22px rgba(0,0,0,.7)}
+[data-theme="dark"] .xp.current,[data-theme="dark"] .xp-mini.current{border-color:rgba(245,122,30,.45);box-shadow:0 0 0 4px rgba(245,122,30,.12),0 14px 34px -22px rgba(0,0,0,.7)}
+[data-theme="dark"] .filters.glass-light,[data-theme="dark"] .askai{background:rgba(13,24,44,.78);box-shadow:0 14px 34px -18px rgba(0,0,0,.7)}
+[data-theme="dark"] .sheet-bar{background:rgba(7,13,26,.9)}
+[data-theme="dark"] .note{border-color:rgba(245,122,30,.35)}
+[data-theme="dark"] .badge{background:rgba(16,185,129,.14);color:#6EE7B7}
+[data-theme="dark"] .proj-meta .sep{background:rgba(255,255,255,.25)}
+[data-theme="dark"] .process::before{background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 8px,transparent 8px 14px)}
+[data-theme="dark"] .step:not(:last-child)::after{background:repeating-linear-gradient(180deg,rgba(255,255,255,.18) 0 6px,transparent 6px 11px)}
+[data-theme="dark"] .step .knob{background:linear-gradient(180deg,#1D3054,#13223D);border-color:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 24px -12px rgba(0,0,0,.6)}
+[data-theme="dark"] .comp .vi,[data-theme="dark"] .cert .ci{background:linear-gradient(150deg,rgba(255,164,27,.22),rgba(242,107,29,.12));color:#FFB877;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 16px -8px rgba(0,0,0,.5)}
+[data-theme="dark"] .gallery a{background:var(--surface)}
+/* chatbot */
+[data-theme="dark"] .mb-bubble{background:rgba(13,24,44,.94);border-color:rgba(255,255,255,.12);color:var(--ink)}
+[data-theme="dark"] .mb-bubble::after{background:rgba(13,24,44,.94)}
+[data-theme="dark"] .mb-panel{background:rgba(9,17,32,.94);border-color:rgba(255,255,255,.12);box-shadow:0 34px 80px -26px rgba(0,0,0,.8)}
+[data-theme="dark"] .mb-msg.bot,[data-theme="dark"] .mb-chip{background:var(--surface)}
+[data-theme="dark"] .mb-act:hover{background:rgba(245,122,30,.24)}
+[data-theme="dark"] .mb-foot{background:rgba(255,255,255,.03)}
+@media (max-width:860px){
+  [data-theme="dark"] .value,[data-theme="dark"] .xp,[data-theme="dark"] .comp:not(.core),[data-theme="dark"] .tool-group,
+  [data-theme="dark"] .cert,[data-theme="dark"] .edu,[data-theme="dark"] .post,[data-theme="dark"] .proj,
+  [data-theme="dark"] .light-metrics .metric-card{background:var(--surface)}
+}
