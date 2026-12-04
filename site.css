@@ -450,6 +450,9 @@ h3{font-size:1.2rem;letter-spacing:-.015em;line-height:1.3;font-weight:700}
 .sheet h3.sub{font-size:.8rem;font-family:var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:600;margin:26px 0 12px}
 .embed{position:relative;padding-top:62%;border-radius:var(--r);overflow:hidden;background:var(--navy-850);border:1px solid var(--line)}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.embed--phone{padding-top:0;height:min(780px,82vh);background:linear-gradient(160deg,#211E52,#0E0D22)}
+.embed--phone::before{content:"Loading prototype…"}
+.embed-note{font-size:.85rem;color:var(--muted);margin:10px 0 22px}
 .embed::before{content:"Loading live dashboard…";position:absolute;inset:0;display:grid;place-items:center;color:var(--on-dark-2);font-size:.9rem;font-weight:600}
 .sheet-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .hl-list{list-style:none;display:flex;flex-direction:column;gap:10px}

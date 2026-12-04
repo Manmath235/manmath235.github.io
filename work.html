@@ -60,8 +60,8 @@
   <div class="wrap">
     <h2 class="sr-only">All projects</h2>
     <div class="filters glass-light" role="group" aria-label="Filter projects">
-      <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span>13</span></button>
-      <button class="filter" type="button" data-filter="client" aria-pressed="false">Client work <span>5</span></button>
+      <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span>14</span></button>
+      <button class="filter" type="button" data-filter="client" aria-pressed="false">Client work <span>5</span></button><button class="filter" type="button" data-filter="concept" aria-pressed="false">Product concepts <span>1</span></button>
       <button class="filter" type="button" data-filter="data" aria-pressed="false">Data &amp; BI <span>5</span></button>
       <button class="filter" type="button" data-filter="doc" aria-pressed="false">BA documents <span>3</span></button>
     </div>
@@ -117,6 +117,15 @@
     <h3>E2P Event Comms App</h3>
     <p>Event-communication app (iOS &amp; Android) replacing WhatsApp/email for E2P Group across racing, training and corporate driving events, with a full event-lifecycle admin panel.</p>
     <div class="proj-foot"><div class="metric"><b>5</b><span>tab interface</span></div><span class="go"><i data-i="arrow-up-right"></i></span></div>
+  </div>
+</a><a class="proj rv d2 " href="#conversation-commerce" data-case="conversation-commerce" data-group="concept" data-tilt>
+  <span class="glare" aria-hidden="true"></span>
+  <div class="proj-cover"><span class="proj-badge">Concept + prototype</span><picture><source srcset="assets/covers/conversation-commerce.webp" type="image/webp"><img src="assets/covers/conversation-commerce.jpg" alt="Prototype screens: an AI reply to a social comment, order options in a private DM, and live order tracking" width="800" height="500" loading="lazy"></picture><span class="peek" aria-hidden="true">View case study <i data-i="arrow-right"></i></span></div>
+  <div class="proj-body">
+    <div class="proj-meta">Social commerce<span class="sep"></span>Self-initiated</div>
+    <h3>Conversation-to-Commerce</h3>
+    <p>AI concept that turns a food craving posted as a social comment into a one-tap order in a private DM, with a clickable prototype.</p>
+    <div class="proj-foot"><div class="metric"><b>Prototype</b><span>clickable, end to end</span></div><span class="go"><i data-i="arrow-up-right"></i></span></div>
   </div>
 </a>
       <a class="proj rv d1 " href="#ev" data-case="ev" data-group="data" data-tilt>
@@ -315,6 +324,21 @@
     <div class="tags"><span class="tag">BRD / FRD</span><span class="tag">User Stories</span><span class="tag">UML</span><span class="tag">Wireframes</span></div>
     <h3 class="sub">Focus areas</h3>
     <div class="tags"><span class="tag">Role-based access</span><span class="tag">5-tab interface</span><span class="tag">Data governance</span></div>
+  </div>
+</template><template id="case-conversation-commerce">
+  <div class="sheet-in">
+    <span class="eyebrow">Product concept · Self-initiated</span>
+    <h2>Conversation-to-Commerce: Ordering Food from a Social Comment</h2>
+    <p class="lede">An AI that reads purchase intent from a social comment and completes the order in a private DM, so a casual craving becomes a confirmed order without leaving the app the user is already in.</p>
+    <div class="sheet-actions" style="margin-bottom:22px"><a class="btn btn--dark btn--sm" href="assets/projects/Conversation_to_Commerce/prototype.html" target="_blank" rel="noopener"><i data-i="external"></i> Open prototype</a><a class="btn btn--line btn--sm" href="assets/projects/Conversation_to_Commerce/Social_Commerce_AI_Case_Study.pdf" download><i data-i="download"></i> Case study PDF</a></div>
+    <div class="embed embed--phone"><iframe src="assets/projects/Conversation_to_Commerce/prototype.html" title="Conversation-to-Commerce clickable prototype" loading="lazy"></iframe></div>
+    <p class="embed-note">Tap through the prototype above, or use its arrows. Brand names, prices and addresses are illustrative.</p>
+    <dl class="facts-grid"><div><dt>Type</dt><dd>Self-initiated concept</dd></div><div><dt>Domain</dt><dd>Social commerce · Food delivery</dd></div><div><dt>Deliverables</dt><dd>Case study + prototype</dd></div><div><dt>Role</dt><dd>Business Analyst</dd></div></dl>
+    <div class="story"><div class="story-row"><h4><i data-i="alert"></i> Business problem</h4><p>People discover food on social media, in reels, posts and group chats, but buying still means leaving the app, opening a delivery app, finding the restaurant and dish again and rebuilding the order. Purchase intent fades at every step.</p></div><div class="story-row"><h4><i data-i="compass"></i> Discovery</h4><p>The obvious first idea, ordering from a comment through a quick form, failed one test: if the user still picks the restaurant, types the address and pays, opening the delivery app is faster. Changing the entry point did not remove the work.</p></div><div class="story-row"><h4><i data-i="target"></i> The reframe</h4><p>Capture intent at the moment of discovery, where the delivery app is weakest, instead of building &ldquo;another way to order&rdquo;.</p></div><div class="story-row"><h4><i data-i="box"></i> Solution</h4><p>An AI assistant detects genuine purchase intent in a public comment, moves the conversation to a private DM, rebuilds the order from the user&rsquo;s past orders and asks for one tap to confirm, with live tracking in the same thread.</p></div><div class="story-row"><h4><i data-i="shield"></i> Why a private channel</h4><p>The trigger is public, but the transaction is private: address, phone and payment details never appear in a public post.</p></div><div class="story-row"><h4><i data-i="info"></i> Real-world constraints</h4><p>Platform messaging rules let a business reply only after the user interacts first, within a time window, and never cold-message. Monitoring social mentions at scale is costly because of API read pricing. Both shaped the design: narrow brand-owned triggers and opt-in follow-ups.</p></div><div class="story-row"><h4><i data-i="layers"></i> Build decision</h4><p>Recommended building it in-house inside one delivery platform, reusing its catalog, payments and tracking, rather than as a third-party layer facing a cold start and two-sided integration.</p></div><div class="story-row"><h4><i data-i="chart"></i> Measuring success</h4><p>Incremental social-attributed orders, intent-to-order conversion, time from comment to confirmation, account-link rate, cost per captured order and repeat rate.</p></div><div class="story-row"><h4><i data-i="users"></i> My role</h4><p>Framed the problem, challenged the first idea, designed the end-to-end journey and solution architecture, analysed platform constraints and the build decision, and built the clickable prototype.</p></div></div>
+    <h3 class="sub">Deliverables</h3>
+    <div class="tags"><span class="tag">Product case study (PDF)</span><span class="tag">Clickable prototype</span><span class="tag">Current vs proposed journey</span><span class="tag">Solution architecture</span><span class="tag">Success metrics</span><span class="tag">Risks &amp; roadmap</span></div>
+    <h3 class="sub">Focus areas</h3>
+    <div class="tags"><span class="tag">Problem framing</span><span class="tag">AI intent detection</span><span class="tag">Conversational commerce</span><span class="tag">Platform constraints</span></div>
   </div>
 </template><template id="case-ev">
   <div class="sheet-video"><video controls playsinline preload="none" poster="assets/videos/ev.webp" width="1920" height="1080" aria-label="Video walkthrough: India EV Market Analysis"><source src="assets/videos/ev.mp4" type="video/mp4"></video><p class="vid-note"><i data-i="play"></i>0:50 walkthrough · AI-narrated · captions on</p></div><div class="sheet-in">
