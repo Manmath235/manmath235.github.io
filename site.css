@@ -849,7 +849,8 @@ body.locked{overflow:hidden}
 .seal--gs .seal-core img{width:100%;height:100%;object-fit:cover}
 .seal--e2p{--sa:#FDE047;--sb:#DC2626}
 .seal--e2p .seal-core img{width:88%;height:auto}
-.seal--te{--sa:#FFB347;--sb:#E2531A}
+.seal--te{--sa:#F47A6E;--sb:#E23D3A}
+.seal--te .seal-core img{width:100%;height:100%;object-fit:cover}
 .seal--sp{--sa:#6CC5DB;--sb:#005F73}
 .seal--sp .seal-core,.seal--dl .seal-core,.seal--ge .seal-core{background:radial-gradient(120% 120% at 30% 20%,#FFFFFF 0%,#E3ECF1 55%,#B9CAD4 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -6px 12px rgba(0,60,80,.22),0 10px 24px -10px rgba(10,19,36,.55)}
 .seal--sp .seal-core::after,.seal--dl .seal-core::after,.seal--ge .seal-core::after{background:linear-gradient(160deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 40%)}
