@@ -671,6 +671,21 @@ body.locked{overflow:hidden}
 .role .when{font-family:var(--mono);font-size:.72rem;color:var(--orange-2);font-weight:600;letter-spacing:.04em}
 .role strong{color:#fff;font-size:1.12rem;letter-spacing:-.02em;line-height:1.2}
 .role em{position:absolute;top:16px;right:16px;font-style:normal;font-size:.7rem;font-weight:700;color:#fff;padding:4px 10px;border-radius:999px;background:var(--grad)}
+/* experience header cards: each in its company's colours, with its logo */
+.role>.when,.role>strong,.role>span{position:relative}
+.layer .role-logo{position:absolute;z-index:1;top:16px;left:16px;width:44px;height:44px;border-radius:50%;object-fit:contain;padding:5px;
+  background:radial-gradient(120% 120% at 30% 20%,#fff 0%,#E6EDF1 70%);box-shadow:0 6px 16px -6px rgba(0,0,0,.45),inset 0 -3px 6px rgba(0,0,0,.08)}
+.layer .role--te .role-logo{padding:0}
+.role::before{z-index:0;content:"";position:absolute;right:-30%;top:-40%;width:90%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,var(--rg,rgba(255,255,255,.18)),transparent)}
+.role--ge{--rg:rgba(255,149,0,.38);background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),linear-gradient(160deg,#3F8F12 0%,#1F5A0C 55%,#0F3306 100%)}
+.role--ge .when{color:#FFC266}
+.role--sp{--rg:rgba(120,214,236,.35);background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),linear-gradient(160deg,#1C8AA6 0%,#0B5C73 55%,#05344A 100%)}
+.role--sp .when{color:#A6E6F5}
+.role--te{--rg:rgba(255,170,160,.35);background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,0) 55%),linear-gradient(160deg,#F0504A 0%,#C9302C 55%,#8E1B1A 100%)}
+.role--te .when{color:#FFD6D1}
+.layer .role--te em{background:#fff;color:#C9302C;box-shadow:0 4px 12px -4px rgba(0,0,0,.35)}
+.role span:not(.when){color:rgba(255,255,255,.82)}
 .stage.iso{transform:rotateX(calc(56deg + var(--py,0) * -6deg)) rotateZ(calc(-38deg + var(--px,0) * 8deg))}
 .plate{position:absolute;inset:16% 16%;border-radius:24px;display:flex;align-items:flex-end;padding:18px 20px;color:#fff;font-weight:800;letter-spacing:-.01em;
   border:1px solid rgba(255,255,255,.2);box-shadow:0 30px 50px -20px rgba(0,0,0,.7)}
