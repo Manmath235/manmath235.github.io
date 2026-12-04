@@ -723,6 +723,7 @@ body.locked{overflow:hidden}
 .gallery a{display:block;scroll-snap-align:start;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;
   transition:transform .25s,box-shadow .25s}
 .gallery a:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+picture{display:contents} /* WebP wrapper: lay out the inner img as if unwrapped */
 .gallery img{width:100%;height:100%;object-fit:cover;object-position:top}
 .nf{min-height:calc(100vh - 120px);display:flex;align-items:center}
 .nf-code{display:block;font-size:clamp(5rem,16vw,10rem);font-weight:800;letter-spacing:-.06em;line-height:.9}
