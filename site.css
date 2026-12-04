@@ -839,6 +839,8 @@ body.locked{overflow:hidden}
    ========================================================= */
 .seal{--sa:#FF9F1C;--sb:#F26B1D;--size:96px;position:relative;display:inline-grid;place-items:center;width:var(--size);height:var(--size);flex:none}
 .seal--hitch{--sa:#FFB347;--sb:#F26B1D}
+.seal--hitch .seal-core{background:linear-gradient(90deg,#E8C25F 0%,#E9A73F 100%)}
+.seal--hitch .seal-core img{width:50%;height:50%}
 .seal--wo{--sa:#6EE7B7;--sb:#059669}
 .seal--dl{--sa:#FDA4AF;--sb:#E11D48}
 .seal--gs{--sa:#67E8F9;--sb:#0891B2}
