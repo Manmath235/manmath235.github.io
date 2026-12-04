@@ -841,7 +841,9 @@ body.locked{overflow:hidden}
 .seal--hitch{--sa:#FFB347;--sb:#F26B1D}
 .seal--hitch .seal-core{background:linear-gradient(90deg,#E8C25F 0%,#E9A73F 100%)}
 .seal--hitch .seal-core img{width:50%;height:50%}
-.seal--wo{--sa:#6EE7B7;--sb:#059669}
+.seal--wo{--sa:#EAAD2D;--sb:#0A3B6C}
+.seal--wo .seal-core{background:radial-gradient(120% 120% at 30% 20%,#1D5A96 0%,#0A3B6C 55%,#072A4E 100%)}
+.seal--wo .seal-core img{width:72%;height:72%}
 .seal--dl{--sa:#E3AE4A;--sb:#1B3A66}
 .seal--gs{--sa:#A5C0E3;--sb:#7A140E}
 .seal--gs .seal-core img{width:100%;height:100%;object-fit:cover}
