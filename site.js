@@ -119,7 +119,7 @@
     var start = ym(document.documentElement.getAttribute('data-career-start') || '2023-03'), now = ym('now'), total = Math.max(1, now - start);
     (root || document).querySelectorAll('.seal--tenure:not([data-built])').forEach(function(el){
       var gid = 'sealg' + (++sealN), from = ym(el.getAttribute('data-from')), to = ym(el.getAttribute('data-to') || 'now');
-      var months = Math.max(1, to - from), pct = Math.min(100, Math.round(months / total * 100));
+      var pct = 100; // full ring: a complete border in the company's colours, not a share of career
       el.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="' + gid +
         '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sa)"/><stop offset="1" style="stop-color:var(--sb)"/></linearGradient></defs>' +
         '<circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45" pathLength="100" stroke="url(#' + gid + ')"/></svg>');

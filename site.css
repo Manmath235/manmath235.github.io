@@ -832,8 +832,8 @@ body.locked{overflow:hidden}
    Two kinds:
    - .seal--orbit  : product seal. The name runs around a slowly turning ring;
                      the mark sits in a glass core. Sits on the seam of a card.
-   - .seal--tenure : employer seal. The ring is a progress arc showing how much
-                     of the career was spent there (filled by site.js).
+   - .seal--tenure : employer seal. A full ring in the company's colours that
+                     draws itself in when scrolled into view (site.js).
    To use a real logo later, replace <b class="seal-mono">..</b> inside
    .seal-core with <img src="assets/logos/NAME.svg" alt="">.
    ========================================================= */
