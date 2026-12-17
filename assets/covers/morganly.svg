@@ -1,16 +1,54 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' width='800' height='500'>
-<defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#071A24'/><stop offset='1' stop-color='#0F3A47'/></linearGradient>
-<radialGradient id='gl' cx='620' cy='100' r='340' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#2DD4BF' stop-opacity='.38'/><stop offset='1' stop-color='#2DD4BF' stop-opacity='0'/></radialGradient>
-<pattern id='dots' width='22' height='22' patternUnits='userSpaceOnUse'><circle cx='2' cy='2' r='1.1' fill='#fff' fill-opacity='.07'/></pattern></defs>
-<rect width='800' height='500' fill='url(#bg)'/><rect width='800' height='500' fill='url(#dots)'/><rect width='800' height='500' fill='url(#gl)'/>
-<rect x='70' y='80' width='400' height='340' rx='22' fill='#fff' fill-opacity='.08' stroke='#fff' stroke-opacity='.2'/>
-<text x='100' y='130' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='24' font-weight='700' fill='#fff'>Morganly</text>
-<text x='100' y='156' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='13' fill='#fff' fill-opacity='.65'>Clinical Intelligence Platform</text>
-<rect x='100' y='184' width='160' height='100' rx='14' fill='#2DD4BF' fill-opacity='.18'/><rect x='116' y='202' width='70' height='9' rx='4' fill='#fff' fill-opacity='.7'/><rect x='116' y='224' width='110' height='24' rx='6' fill='#2DD4BF'/>
-<rect x='280' y='184' width='160' height='100' rx='14' fill='#fff' fill-opacity='.1'/><rect x='296' y='202' width='80' height='9' rx='4' fill='#fff' fill-opacity='.6'/><rect x='296' y='224' width='120' height='8' rx='4' fill='#fff' fill-opacity='.3'/><rect x='296' y='242' width='90' height='8' rx='4' fill='#fff' fill-opacity='.3'/>
-<rect x='100' y='304' width='340' height='92' rx='14' fill='#fff' fill-opacity='.08'/><polyline points='116,370 170,340 224,356 278,326 332,344 424,318' fill='none' stroke='#2DD4BF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>
-<g transform='translate(520 120)'><rect width='210' height='260' rx='22' fill='#fff' fill-opacity='.95'/><rect width='210' height='52' rx='22' fill='#0F766E'/><rect y='30' width='210' height='22' fill='#0F766E'/>
-<circle cx='34' cy='26' r='8' fill='#fff'/><rect x='54' y='21' width='90' height='10' rx='5' fill='#fff' fill-opacity='.85'/>
-<rect x='20' y='76' width='170' height='12' rx='6' fill='#0F172A' fill-opacity='.14'/><rect x='20' y='102' width='140' height='12' rx='6' fill='#0F172A' fill-opacity='.1'/>
-<rect x='20' y='134' width='80' height='56' rx='12' fill='#2DD4BF' fill-opacity='.35'/><rect x='110' y='134' width='80' height='56' rx='12' fill='#F59E0B' fill-opacity='.35'/>
-<rect x='20' y='206' width='170' height='32' rx='16' fill='#0F766E'/></g></svg>
+<defs>
+<linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#061A22'/><stop offset='1' stop-color='#0C3B47'/></linearGradient>
+<radialGradient id='g1' cx='650' cy='80' r='360' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#2DD4BF' stop-opacity='.42'/><stop offset='1' stop-color='#2DD4BF' stop-opacity='0'/></radialGradient>
+<radialGradient id='g2' cx='90' cy='470' r='320' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#3B82F6' stop-opacity='.3'/><stop offset='1' stop-color='#3B82F6' stop-opacity='0'/></radialGradient>
+<linearGradient id='teal' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#14B8A6'/><stop offset='1' stop-color='#0F766E'/></linearGradient>
+<linearGradient id='area' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#14B8A6' stop-opacity='.35'/><stop offset='1' stop-color='#14B8A6' stop-opacity='0'/></linearGradient>
+<pattern id='dots' width='22' height='22' patternUnits='userSpaceOnUse'><circle cx='2' cy='2' r='1.1' fill='#fff' fill-opacity='.07'/></pattern>
+<filter id='sh' x='-20%' y='-20%' width='140%' height='150%'><feDropShadow dx='0' dy='18' stdDeviation='16' flood-color='#02080C' flood-opacity='.55'/></filter>
+</defs>
+<rect width='800' height='500' fill='url(#bg)'/><rect width='800' height='500' fill='url(#dots)'/><rect width='800' height='500' fill='url(#g1)'/><rect width='800' height='500' fill='url(#g2)'/>
+<g font-family='Segoe UI,Helvetica,Arial,sans-serif'>
+<!-- laptop-style provider app window -->
+<g filter='url(#sh)'><rect x='56' y='70' width='520' height='360' rx='20' fill='#F8FAFC'/></g>
+<rect x='56' y='70' width='520' height='40' rx='20' fill='#EEF2F6'/><rect x='56' y='90' width='520' height='20' fill='#EEF2F6'/>
+<circle cx='80' cy='90' r='5' fill='#F87171'/><circle cx='98' cy='90' r='5' fill='#FBBF24'/><circle cx='116' cy='90' r='5' fill='#34D399'/>
+<rect x='56' y='110' width='120' height='320' fill='#0F2A33'/><rect x='56' y='400' width='120' height='30' rx='0' fill='#0F2A33'/>
+<text x='76' y='140' font-size='15' font-weight='700' fill='#fff'>Morganly</text>
+<rect x='70' y='160' width='92' height='26' rx='8' fill='#14B8A6' fill-opacity='.25'/><circle cx='84' cy='173' r='5' fill='#2DD4BF'/><rect x='96' y='170' width='54' height='6' rx='3' fill='#fff' fill-opacity='.8'/>
+<circle cx='84' cy='207' r='5' fill='#fff' fill-opacity='.35'/><rect x='96' y='204' width='48' height='6' rx='3' fill='#fff' fill-opacity='.35'/>
+<circle cx='84' cy='237' r='5' fill='#fff' fill-opacity='.35'/><rect x='96' y='234' width='56' height='6' rx='3' fill='#fff' fill-opacity='.35'/>
+<circle cx='84' cy='267' r='5' fill='#fff' fill-opacity='.35'/><rect x='96' y='264' width='42' height='6' rx='3' fill='#fff' fill-opacity='.35'/>
+<text x='196' y='140' font-size='15' font-weight='700' fill='#0F172A'>Clinical reasoning</text>
+<rect x='196' y='150' width='60' height='18' rx='9' fill='#DCFCE7'/><text x='207' y='163' font-size='10' font-weight='700' fill='#166534'>SOAP note</text>
+<rect x='264' y='150' width='64' height='18' rx='9' fill='#E0F2FE'/><text x='274' y='163' font-size='10' font-weight='700' fill='#075985'>Cardio risk</text>
+<!-- risk score card -->
+<rect x='196' y='182' width='116' height='86' rx='14' fill='#fff' stroke='#E2E8F0'/>
+<text x='210' y='204' font-size='10' fill='#64748B'>Risk score</text><text x='210' y='238' font-size='30' font-weight='800' fill='#0F766E'>72</text>
+<rect x='210' y='248' width='88' height='7' rx='3.5' fill='#E2E8F0'/><rect x='210' y='248' width='63' height='7' rx='3.5' fill='url(#teal)'/>
+<!-- diagnostic ranking -->
+<rect x='322' y='182' width='238' height='86' rx='14' fill='#fff' stroke='#E2E8F0'/>
+<text x='336' y='204' font-size='10' fill='#64748B'>Diagnostic ranking</text>
+<rect x='336' y='214' width='150' height='8' rx='4' fill='#14B8A6'/><text x='494' y='221' font-size='9' fill='#475569'>84%</text>
+<rect x='336' y='230' width='110' height='8' rx='4' fill='#60A5FA'/><text x='454' y='237' font-size='9' fill='#475569'>61%</text>
+<rect x='336' y='246' width='64' height='8' rx='4' fill='#FBBF24'/><text x='408' y='253' font-size='9' fill='#475569'>35%</text>
+<!-- lab trend -->
+<rect x='196' y='280' width='364' height='132' rx='14' fill='#fff' stroke='#E2E8F0'/>
+<text x='210' y='302' font-size='10' fill='#64748B'>Laboratory trend</text>
+<path d='M210 392 L262 372 L314 380 L366 346 L418 358 L470 322 L546 330 L546 396 L210 396 Z' fill='url(#area)'/>
+<polyline points='210,392 262,372 314,380 366,346 418,358 470,322 546,330' fill='none' stroke='#0F766E' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/>
+<circle cx='470' cy='322' r='5.5' fill='#fff' stroke='#0F766E' stroke-width='3'/>
+<rect x='436' y='296' width='68' height='20' rx='10' fill='#0F766E'/><text x='448' y='310' font-size='10' font-weight='700' fill='#fff'>Reanalyze</text>
+<!-- admin phone-ish card -->
+<g filter='url(#sh)'><rect x='606' y='120' width='150' height='250' rx='22' fill='#0B2A33' stroke='#fff' stroke-opacity='.2' stroke-width='2'/></g>
+<text x='624' y='152' font-size='12' font-weight='700' fill='#fff'>Clinic seats</text>
+<rect x='622' y='166' width='118' height='44' rx='12' fill='#fff' fill-opacity='.09'/><circle cx='640' cy='188' r='10' fill='#2DD4BF'/><rect x='658' y='181' width='60' height='6' rx='3' fill='#fff' fill-opacity='.7'/><rect x='658' y='193' width='40' height='5' rx='2.5' fill='#fff' fill-opacity='.35'/>
+<rect x='622' y='218' width='118' height='44' rx='12' fill='#fff' fill-opacity='.09'/><circle cx='640' cy='240' r='10' fill='#60A5FA'/><rect x='658' y='233' width='56' height='6' rx='3' fill='#fff' fill-opacity='.7'/><rect x='658' y='245' width='36' height='5' rx='2.5' fill='#fff' fill-opacity='.35'/>
+<rect x='622' y='270' width='118' height='44' rx='12' fill='#fff' fill-opacity='.09'/><circle cx='640' cy='292' r='10' fill='#FBBF24'/><rect x='658' y='285' width='62' height='6' rx='3' fill='#fff' fill-opacity='.7'/><rect x='658' y='297' width='44' height='5' rx='2.5' fill='#fff' fill-opacity='.35'/>
+<rect x='622' y='328' width='118' height='26' rx='13' fill='url(#teal)'/><text x='645' y='345' font-size='11' font-weight='700' fill='#fff'>+ Add seat</text>
+<!-- caption chips -->
+<rect x='606' y='392' width='150' height='26' rx='13' fill='#fff' fill-opacity='.1' stroke='#fff' stroke-opacity='.25'/><circle cx='622' cy='405' r='5' fill='#34D399'/><text x='634' y='409' font-size='11' font-weight='700' fill='#fff'>HIPAA-aligned</text>
+<rect x='606' y='70' width='150' height='28' rx='14' fill='#fff' fill-opacity='.1' stroke='#fff' stroke-opacity='.25'/><text x='624' y='89' font-size='11' font-weight='700' fill='#fff'>Admin Panel</text>
+<text x='56' y='466' font-size='20' font-weight='800' fill='#fff'>Morganly</text><text x='158' y='466' font-size='14' fill='#fff' fill-opacity='.7'>Clinical Intelligence Platform for Physicians</text>
+</g></svg>
