@@ -870,6 +870,9 @@ picture{display:contents} /* WebP wrapper: lay out the inner img as if unwrapped
 .seal--gs .seal-core img{width:100%;height:100%;object-fit:cover}
 .seal--e2p{--sa:#FDE047;--sb:#DC2626}
 .seal--e2p .seal-core img{width:88%;height:auto}
+.seal--mg{--sa:#3B82F6;--sb:#14B8A6}
+.seal--mg .seal-core{background:radial-gradient(120% 120% at 30% 20%,#FFFFFF 0%,#EAF1FF 55%,#C9DAF7 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -6px 12px rgba(30,64,175,.18),0 10px 24px -10px rgba(10,19,36,.55)}
+.seal--mg .seal-core img{width:70%;height:70%}
 .seal--te{--sa:#F47A6E;--sb:#E23D3A}
 .seal--te .seal-core img{width:100%;height:100%;object-fit:cover}
 .seal--sp{--sa:#6CC5DB;--sb:#005F73}
