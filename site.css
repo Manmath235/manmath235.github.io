@@ -1013,3 +1013,22 @@ picture{display:contents} /* WebP wrapper: lay out the inner img as if unwrapped
 
 /* Keep the metric grid transparent: the container must not paint a straight panel behind the rounded cards */
 .metrics.light-metrics{background:none !important;border:0 !important;border-radius:0}
+
+/* ---------- full-page case studies ---------- */
+.case-page{padding-top:118px}
+.case-wrap{max-width:900px}
+.case-wrap .crumbs{margin-bottom:22px}
+.case-wrap .sheet-in{padding:0}
+.case-back{margin-top:44px}
+.case-wrap h3.sub{margin:34px 0 6px;font-size:1.2rem}
+.flow{margin:12px 0 0;padding:20px 18px;border:1px solid var(--line);border-radius:22px;background:var(--glass-light-bg);overflow-x:auto}
+.flow figcaption{font-weight:700;font-size:.95rem;margin:0 0 12px;color:var(--ink)}
+.flow-svg{width:100%;min-width:640px;height:auto;display:block;color:var(--muted)}
+.flow-svg .fl-a{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.75}
+.flow-svg rect{fill:var(--surface,#fff);stroke:var(--line,#D8E0EE);stroke-width:1.4}
+.flow-svg .fl-start rect,.flow-svg .fl-end rect{fill:#F97316;stroke:#F97316}
+.flow-svg .fl-start .fl-t,.flow-svg .fl-end .fl-t,.flow-svg .fl-start .fl-s,.flow-svg .fl-end .fl-s{fill:#fff}
+.flow-svg .fl-dec rect{fill:rgba(37,99,235,.12);stroke:#3B82F6}
+.flow-svg .fl-alt rect{fill:rgba(239,68,68,.1);stroke:#EF4444;stroke-dasharray:5 4}
+.flow-svg .fl-t{font:700 14px 'Plus Jakarta Sans',system-ui,sans-serif;fill:var(--ink)}
+.flow-svg .fl-s{font:500 11.5px 'Plus Jakarta Sans',system-ui,sans-serif;fill:var(--muted)}
