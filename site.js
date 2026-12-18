@@ -105,6 +105,21 @@
   });
 
 
+  /* ---------- LIVE PROJECT COUNTS ---------- */
+  (function(){
+    var cards = document.querySelectorAll('[data-group]');
+    if(!cards.length) return;
+    document.querySelectorAll('[data-project-count]').forEach(function(el){
+      var off = parseInt(el.getAttribute('data-project-count'), 10) || 0;
+      el.textContent = Math.max(0, cards.length + off) + '+';
+    });
+    filters.forEach(function(btn){
+      var f = btn.getAttribute('data-filter'), n = 0, span = btn.querySelector('span');
+      cards.forEach(function(c){ if(f==='all' || c.getAttribute('data-group')===f) n++; });
+      if(span) span.textContent = n;
+    });
+  })();
+
   /* ---------- BRAND SEALS (logo placeholders) ---------- */
   var sealN = 0, NS = 'http://www.w3.org/2000/svg';
   function ym(v){ if(v === 'now'){ var d = new Date(); return d.getFullYear()*12 + d.getMonth(); } var a = v.split('-'); return (+a[0])*12 + (+a[1]-1); }
