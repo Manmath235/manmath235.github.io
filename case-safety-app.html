@@ -55,7 +55,8 @@
     <div class="tags"><span class="tag">BRD / FRD</span><span class="tag">User Stories</span><span class="tag">Process Maps</span></div>
     <h3 class="sub">Focus areas</h3>
     <div class="tags"><span class="tag">Geofencing</span><span class="tag">Privacy-first</span><span class="tag">On-device only</span></div>
-      <h3 class="sub">User flow</h3><figure class="flow"><figcaption>How a danger zone alert works</figcaption><svg class="flow-svg" viewBox="0 0 878 418" role="img" aria-label="How a danger zone alert works" xmlns="http://www.w3.org/2000/svg">
+      
+      <h3 class="sub">User flows</h3><figure class="flow"><figcaption>How a danger zone alert works</figcaption><svg class="flow-svg" viewBox="0 0 878 418" role="img" aria-label="How a danger zone alert works" xmlns="http://www.w3.org/2000/svg">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <g class="fl-start"><rect x="14" y="14" width="250" height="98" rx="49.0"/>
 <text class="fl-t" x="139.0" y="42" text-anchor="middle">Phone monitors in the</text>
@@ -87,9 +88,9 @@
 <text class="fl-s" x="739.0" y="222" text-anchor="middle">Fine, Need to Talk or Emergency</text>
 </g>
 <g class="fl-step"><rect x="14" y="306" width="250" height="98" rx="14"/>
-<text class="fl-t" x="139.0" y="342" text-anchor="middle">Automated SMS alerts</text>
-<text class="fl-s" x="139.0" y="359" text-anchor="middle">Live location link sent to</text>
-<text class="fl-s" x="139.0" y="376" text-anchor="middle">contacts</text>
+<text class="fl-t" x="139.0" y="342" text-anchor="middle">Automated alerts follow</text>
+<text class="fl-s" x="139.0" y="359" text-anchor="middle">Depends on the answer, see the</text>
+<text class="fl-s" x="139.0" y="376" text-anchor="middle">contact flow below</text>
 </g>
 <g class="fl-end"><rect x="314" y="306" width="250" height="98" rx="49.0"/>
 <text class="fl-t" x="439.0" y="350" text-anchor="middle">Emergency</text>
@@ -102,6 +103,52 @@
 <path class="fl-a" d="M564 209.0 H611" marker-end="url(#ar)"/>
 <path class="fl-a" d="M739.0 258 V282.0 H139.0 V303" marker-end="url(#ar)"/>
 <path class="fl-a" d="M264 355.0 H311" marker-end="url(#ar)"/>
+</svg></figure><figure class="flow"><figcaption>How an emergency contact is alerted</figcaption><svg class="flow-svg" viewBox="0 0 878 418" role="img" aria-label="How an emergency contact is alerted" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g class="fl-start"><rect x="14" y="14" width="250" height="98" rx="49.0"/>
+<text class="fl-t" x="139.0" y="50" text-anchor="middle">User adds an emergency</text>
+<text class="fl-t" x="139.0" y="67" text-anchor="middle">contact</text>
+<text class="fl-s" x="139.0" y="84" text-anchor="middle">Chosen in the app</text>
+</g>
+<g class="fl-step"><rect x="314" y="14" width="250" height="98" rx="14"/>
+<text class="fl-t" x="439.0" y="42" text-anchor="middle">Intro SMS goes to the</text>
+<text class="fl-t" x="439.0" y="58" text-anchor="middle">contact</text>
+<text class="fl-s" x="439.0" y="76" text-anchor="middle">Explains the role, no action</text>
+<text class="fl-s" x="439.0" y="92" text-anchor="middle">needed yet</text>
+</g>
+<g class="fl-step"><rect x="614" y="14" width="250" height="98" rx="14"/>
+<text class="fl-t" x="739.0" y="42" text-anchor="middle">Safety check reaches the</text>
+<text class="fl-t" x="739.0" y="58" text-anchor="middle">user</text>
+<text class="fl-s" x="739.0" y="76" text-anchor="middle">Inside a high-risk area at</text>
+<text class="fl-s" x="739.0" y="92" text-anchor="middle">night</text>
+</g>
+<g class="fl-alt"><rect x="14" y="160" width="250" height="98" rx="14"/>
+<text class="fl-t" x="139.0" y="196" text-anchor="middle">Need to Talk</text>
+<text class="fl-s" x="139.0" y="213" text-anchor="middle">SMS asks the contact to check</text>
+<text class="fl-s" x="139.0" y="230" text-anchor="middle">in, with a live location link</text>
+</g>
+<g class="fl-alt"><rect x="314" y="160" width="250" height="98" rx="14"/>
+<text class="fl-t" x="439.0" y="188" text-anchor="middle">Emergency</text>
+<text class="fl-s" x="439.0" y="204" text-anchor="middle">Urgent SMS with last known</text>
+<text class="fl-s" x="439.0" y="222" text-anchor="middle">location; pressing 999 also</text>
+<text class="fl-s" x="439.0" y="238" text-anchor="middle">alerts the fire service</text>
+</g>
+<g class="fl-alt"><rect x="614" y="160" width="250" height="98" rx="14"/>
+<text class="fl-t" x="739.0" y="196" text-anchor="middle">No response</text>
+<text class="fl-s" x="739.0" y="213" text-anchor="middle">Urgent SMS says the user did</text>
+<text class="fl-s" x="739.0" y="230" text-anchor="middle">not answer the safety check</text>
+</g>
+<g class="fl-end"><rect x="14" y="306" width="250" height="98" rx="49.0"/>
+<text class="fl-t" x="139.0" y="342" text-anchor="middle">Contact removed</text>
+<text class="fl-s" x="139.0" y="359" text-anchor="middle">Removal SMS confirms no more</text>
+<text class="fl-s" x="139.0" y="376" text-anchor="middle">alerts will be sent</text>
+</g>
+<path class="fl-a" d="M264 63.0 H311" marker-end="url(#ar)"/>
+<path class="fl-a" d="M564 63.0 H611" marker-end="url(#ar)"/>
+<path class="fl-a" d="M739.0 112 V136.0 H139.0 V157" marker-end="url(#ar)"/>
+<path class="fl-a" d="M264 209.0 H311" marker-end="url(#ar)"/>
+<path class="fl-a" d="M564 209.0 H611" marker-end="url(#ar)"/>
+<path class="fl-a" d="M739.0 258 V282.0 H139.0 V303" marker-end="url(#ar)"/>
 </svg></figure>
   </div>
 <p class="case-back"><a class="btn btn--line btn--sm" href="work.html"><i data-i="arrow-left"></i> All projects</a></p></div></section></main>
