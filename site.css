@@ -1010,3 +1010,6 @@ picture{display:contents} /* WebP wrapper: lay out the inner img as if unwrapped
   [data-theme="dark"] .cert,[data-theme="dark"] .edu,[data-theme="dark"] .post,[data-theme="dark"] .proj,
   [data-theme="dark"] .light-metrics .metric-card{background:var(--surface)}
 }
+
+/* Keep the metric grid transparent: the container must not paint a straight panel behind the rounded cards */
+.metrics.light-metrics{background:none !important;border:0 !important;border-radius:0}
