@@ -1,51 +1,49 @@
-<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' viewBox='0 0 800 500' width='800' height='500'>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' width='800' height='500'>
 <defs>
-<linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#E6EEFF'/><stop offset='1' stop-color='#F7F9FF'/></linearGradient>
-<linearGradient id='top' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#EDE9FE'/><stop offset='.55' stop-color='#fff'/><stop offset='1' stop-color='#fff'/></linearGradient>
-<linearGradient id='rep' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='#E8EFFF'/><stop offset='1' stop-color='#fff'/></linearGradient>
-<radialGradient id='g1' cx='700' cy='40' r='360' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#2563EB' stop-opacity='.22'/><stop offset='1' stop-color='#2563EB' stop-opacity='0'/></radialGradient>
-<pattern id='dots' width='22' height='22' patternUnits='userSpaceOnUse'><circle cx='2' cy='2' r='1.1' fill='#2563EB' fill-opacity='.10'/></pattern>
-<filter id='sh' x='-20%' y='-20%' width='140%' height='150%'><feDropShadow dx='0' dy='16' stdDeviation='16' flood-color='#1E3A8A' flood-opacity='.24'/></filter>
-<clipPath id='win'><rect x='56' y='30' width='688' height='440' rx='18'/></clipPath>
+<linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0B1B3F'/><stop offset='1' stop-color='#0F3A5F'/></linearGradient>
+<radialGradient id='g1' cx='640' cy='60' r='340' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#2DD4BF' stop-opacity='.28'/><stop offset='1' stop-color='#2DD4BF' stop-opacity='0'/></radialGradient>
+<radialGradient id='g2' cx='120' cy='460' r='300' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='#3B82F6' stop-opacity='.32'/><stop offset='1' stop-color='#3B82F6' stop-opacity='0'/></radialGradient>
+<pattern id='dots' width='24' height='24' patternUnits='userSpaceOnUse'><circle cx='2' cy='2' r='1.1' fill='#fff' fill-opacity='.07'/></pattern>
+<filter id='sh' x='-20%' y='-20%' width='140%' height='150%'><feDropShadow dx='0' dy='18' stdDeviation='18' flood-color='#020817' flood-opacity='.5'/></filter>
+<linearGradient id='bar' x1='0' x2='1'><stop offset='0' stop-color='#3B82F6'/><stop offset='1' stop-color='#2DD4BF'/></linearGradient>
 </defs>
-<rect width='800' height='500' fill='url(#bg)'/><rect width='800' height='500' fill='url(#dots)'/><rect width='800' height='500' fill='url(#g1)'/>
+<rect width='800' height='500' fill='url(#bg)'/><rect width='800' height='500' fill='url(#dots)'/><rect width='800' height='500' fill='url(#g1)'/><rect width='800' height='500' fill='url(#g2)'/>
 <g font-family='Manrope,Inter,Segoe UI,Helvetica,Arial,sans-serif'>
-<g filter='url(#sh)'><rect x='56' y='30' width='688' height='440' rx='18' fill='#fff'/></g>
-<g clip-path='url(#win)'>
-<rect x='56' y='30' width='688' height='58' fill='url(#top)'/><line x1='56' y1='88' x2='744' y2='88' stroke='#E5EAF3'/>
-<g transform='translate(70 40)'><circle cx='14' cy='17' r='13' fill='none' stroke='#14B8A6' stroke-width='2'/><path d='M7 17 h5 l3 -6 l3 12 l3 -6 h4' fill='none' stroke='#2563EB' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/><text x='36' y='21' font-size='14' font-weight='700' fill='#0F172A'>Clinical Intelligence</text></g>
-<rect x='470' y='48' width='96' height='24' rx='12' fill='#fff' stroke='#DDE5F3'/><circle cx='485' cy='60' r='3.5' fill='#10B981'/><text x='495' y='64' font-size='10.5' font-weight='600' fill='#334155'>Trial · 5 days</text>
-<text x='656' y='58' font-size='11' font-weight='700' fill='#0F172A' text-anchor='end'>Dr. Sarah</text><text x='656' y='71' font-size='9' fill='#64748B' text-anchor='end'>Endocrinology</text><circle cx='681' cy='60' r='14' fill='#0F172A'/><text x='681' y='65' font-size='13' font-weight='700' fill='#fff' text-anchor='middle'>S</text>
-<!-- toolbar -->
-<text x='78' y='116' font-size='11' font-weight='600' fill='#0F172A'>←  Back to workspace</text>
-<rect x='488' y='98' width='62' height='26' rx='9' fill='#fff' stroke='#DDE5F3'/><text x='519' y='115' font-size='10.5' font-weight='600' fill='#334155' text-anchor='middle'>Share</text>
-<rect x='558' y='98' width='62' height='26' rx='9' fill='#fff' stroke='#DDE5F3'/><text x='589' y='115' font-size='10.5' font-weight='600' fill='#334155' text-anchor='middle'>Print</text>
-<rect x='628' y='98' width='96' height='26' rx='9' fill='#2563EB'/><text x='676' y='115' font-size='10.5' font-weight='700' fill='#fff' text-anchor='middle'>Download PDF</text>
-<rect x='56' y='132' width='688' height='338' fill='#F8FAFF'/>
-<!-- report card -->
-<rect x='74' y='140' width='652' height='340' rx='16' fill='#fff' stroke='#E2E8F0'/>
-<rect x='74' y='140' width='652' height='62' rx='16' fill='url(#rep)'/><rect x='74' y='176' width='652' height='26' fill='url(#rep)'/><line x1='74' y1='202' x2='726' y2='202' stroke='#E5EAF3'/>
-<circle cx='104' cy='171' r='13' fill='none' stroke='#14B8A6' stroke-width='2'/><path d='M98 171 h5 l3 -6 l3 12 l3 -6 h4' fill='none' stroke='#2563EB' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>
-<text x='126' y='168' font-size='16' font-weight='700' fill='#0F172A'>Clinical report</text><text x='126' y='183' font-size='7.5' font-weight='600' fill='#64748B' letter-spacing='1.2'>CLINICAL INTELLIGENCE REPORT</text>
-<text x='708' y='160' font-size='8.5' fill='#64748B' text-anchor='end'>Case ID · CASE-4471</text><text x='708' y='173' font-size='8.5' fill='#64748B' text-anchor='end'>Generated · Aug 12, 2026</text><text x='708' y='186' font-size='8.5' fill='#64748B' text-anchor='end'>Provider · Dr. Sarah</text>
-<!-- patient row -->
-<circle cx='104' cy='234' r='17' fill='#EEF2F9'/><text x='104' y='239' font-size='12' font-weight='700' fill='#475569' text-anchor='middle'>SP</text>
-<text x='134' y='230' font-size='15' font-weight='700' fill='#0F172A'>Sample patient</text><text x='134' y='246' font-size='10' fill='#64748B'>44 y.o. female · 18-month multisystem history</text>
-<rect x='134' y='254' width='118' height='17' rx='8.5' fill='#FFE4E8' stroke='#FBCBD3'/><text x='193' y='266' font-size='8' font-weight='700' fill='#BE123C' text-anchor='middle'>Multisystem autoimmunity</text>
-<rect x='258' y='254' width='118' height='17' rx='8.5' fill='#FEF3C7' stroke='#FCD9A0'/><text x='317' y='266' font-size='8' font-weight='700' fill='#B45309' text-anchor='middle'>Orthostatic tachycardia</text>
-<rect x='382' y='254' width='76' height='17' rx='8.5' fill='#EEF2F9' stroke='#DDE5F3'/><text x='420' y='266' font-size='8' font-weight='700' fill='#475569' text-anchor='middle'>10 medications</text>
-<!-- metric cards -->
-<rect x='92' y='288' width='298' height='92' rx='14' fill='#fff' stroke='#E2E8F0'/>
-<circle cx='112' cy='306' r='9' fill='#FEF3C7'/><text x='128' y='309' font-size='8.5' font-weight='700' fill='#64748B' letter-spacing='1'>RISK PROFILE</text>
-<text x='108' y='342' font-size='28' font-weight='800' fill='#C2570C'>6.4</text><text x='158' y='342' font-size='10' fill='#64748B'>/ 10</text>
-<rect x='108' y='352' width='266' height='6' rx='3' fill='#E2E8F0'/><rect x='108' y='352' width='170' height='6' rx='3' fill='#F59E0B'/><text x='108' y='372' font-size='9' fill='#64748B'>Moderate–high · trending up</text>
-<rect x='410' y='288' width='298' height='92' rx='14' fill='#fff' stroke='#E2E8F0'/>
-<circle cx='430' cy='306' r='9' fill='#FFE4E8'/><text x='446' y='309' font-size='8.5' font-weight='700' fill='#64748B' letter-spacing='1'>FLAGGED FINDINGS</text>
-<text x='426' y='342' font-size='28' font-weight='800' fill='#BE123C'>16</text><text x='466' y='342' font-size='10' fill='#64748B'>of 27 analytes</text>
-<rect x='426' y='352' width='266' height='6' rx='3' fill='#E2E8F0'/><rect x='426' y='352' width='158' height='6' rx='3' fill='#EF4444'/><text x='426' y='372' font-size='9' fill='#64748B'>7 organ systems involved</text>
+<!-- network of reasoning nodes -->
+<g stroke='#5EEAD4' stroke-opacity='.35' stroke-width='1.2' fill='none'><path d='M60 120 L150 70 L250 110'/><path d='M60 120 L120 200'/><path d='M690 410 L740 340 L760 250'/><path d='M740 340 L650 450'/></g>
+<g fill='#5EEAD4'><circle cx='60' cy='120' r='5'/><circle cx='150' cy='70' r='4'/><circle cx='250' cy='110' r='3.5'/><circle cx='120' cy='200' r='4'/><circle cx='690' cy='410' r='5'/><circle cx='740' cy='340' r='4'/><circle cx='760' cy='250' r='3.5'/><circle cx='650' cy='450' r='4'/></g>
+<!-- main window -->
+<g filter='url(#sh)'><rect x='86' y='52' width='628' height='396' rx='20' fill='#F8FAFF'/></g>
+<rect x='86' y='52' width='628' height='44' rx='20' fill='#EAF0FF'/><rect x='86' y='76' width='628' height='20' fill='#EAF0FF'/>
+<circle cx='110' cy='74' r='5' fill='#F87171'/><circle cx='128' cy='74' r='5' fill='#FBBF24'/><circle cx='146' cy='74' r='5' fill='#34D399'/>
+<rect x='520' y='62' width='170' height='24' rx='12' fill='#fff' stroke='#D5DFF3'/><text x='605' y='78' font-size='11' font-weight='700' fill='#334155' text-anchor='middle'>Physician workspace</text>
+<!-- query -->
+<rect x='110' y='116' width='580' height='46' rx='14' fill='#fff' stroke='#D5DFF3'/>
+<text x='128' y='144' font-size='13' fill='#64748B'>Describe the case, paste labs or ask a clinical question…</text>
+<rect x='616' y='124' width='66' height='30' rx='10' fill='#2563EB'/><text x='649' y='143' font-size='12' font-weight='700' fill='#fff' text-anchor='middle'>Analyse</text>
+<!-- risk card -->
+<rect x='110' y='180' width='170' height='128' rx='16' fill='#fff' stroke='#E2E8F5'/>
+<text x='126' y='204' font-size='10' font-weight='800' fill='#64748B' letter-spacing='1.4'>RISK PROFILE</text>
+<path d='M140 282 A44 44 0 0 1 252 282' fill='none' stroke='#E2E8F5' stroke-width='12' stroke-linecap='round'/>
+<path d='M140 282 A44 44 0 0 1 218 246' fill='none' stroke='url(#bar)' stroke-width='12' stroke-linecap='round'/>
+<text x='196' y='271' font-size='11' font-weight='700' fill='#64748B' text-anchor='middle'>trending up</text><text x='196' y='300' font-size='16' font-weight='800' fill='#0F172A' text-anchor='middle'>Moderate</text>
+<!-- ranked possibilities -->
+<rect x='296' y='180' width='214' height='128' rx='16' fill='#fff' stroke='#E2E8F5'/>
+<text x='312' y='204' font-size='10' font-weight='800' fill='#64748B' letter-spacing='1.4'>RANKED POSSIBILITIES</text>
+<rect x='312' y='220' width='182' height='9' rx='4.5' fill='#EAF0FF'/><rect x='312' y='220' width='150' height='9' rx='4.5' fill='url(#bar)'/>
+<rect x='312' y='244' width='182' height='9' rx='4.5' fill='#EAF0FF'/><rect x='312' y='244' width='108' height='9' rx='4.5' fill='url(#bar)'/>
+<rect x='312' y='268' width='182' height='9' rx='4.5' fill='#EAF0FF'/><rect x='312' y='268' width='70' height='9' rx='4.5' fill='url(#bar)'/>
+<rect x='312' y='290' width='120' height='6' rx='3' fill='#E2E8F5'/>
+<!-- lab trend -->
+<rect x='526' y='180' width='164' height='128' rx='16' fill='#fff' stroke='#E2E8F5'/>
+<text x='542' y='204' font-size='10' font-weight='800' fill='#64748B' letter-spacing='1.4'>LAB TREND</text>
+<polyline points='544,284 574,268 604,274 634,246 664,236' fill='none' stroke='#2563EB' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>
+<g fill='#fff' stroke='#2563EB' stroke-width='2.5'><circle cx='544' cy='284' r='4'/><circle cx='574' cy='268' r='4'/><circle cx='604' cy='274' r='4'/><circle cx='634' cy='246' r='4'/><circle cx='664' cy='236' r='4'/></g>
 <!-- next priority -->
-<rect x='92' y='394' width='616' height='64' rx='14' fill='#fff' stroke='#E2E8F0'/>
-<circle cx='112' cy='412' r='9' fill='#E5EDFF'/><text x='128' y='415' font-size='8.5' font-weight='700' fill='#64748B' letter-spacing='1'>NEXT PRIORITY</text>
-<text x='108' y='440' font-size='13' font-weight='700' fill='#0F172A'>Quantitative autonomic testing (tilt-table)</text>
-<rect x='520' y='424' width='172' height='20' rx='10' fill='#ECFDF5' stroke='#BBF7D0'/><text x='606' y='437.5' font-size='8.5' font-weight='700' fill='#047857' text-anchor='middle'>✓ Single highest-leverage test</text>
-</g></g></svg>
+<rect x='110' y='326' width='580' height='96' rx='16' fill='#ECFDF8' stroke='#99E6D4'/>
+<circle cx='146' cy='374' r='18' fill='#14B8A6'/><path d='M137 374 l6 6 l11 -12' fill='none' stroke='#fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>
+<text x='178' y='362' font-size='10' font-weight='800' fill='#0F766E' letter-spacing='1.4'>NEXT DATA PRIORITY</text>
+<text x='178' y='386' font-size='15' font-weight='700' fill='#0F172A'>The single highest-leverage test to order next</text>
+<text x='178' y='406' font-size='11.5' fill='#475569'>Reasoning layers, evidence and treatment options expand on demand</text>
+</g>
+</svg>
