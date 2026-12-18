@@ -111,7 +111,7 @@
     if(!cards.length) return;
     document.querySelectorAll('[data-project-count]').forEach(function(el){
       var off = parseInt(el.getAttribute('data-project-count'), 10) || 0;
-      el.textContent = Math.max(0, cards.length + off) + '+';
+      el.textContent = Math.max(0, cards.length + off) + (el.hasAttribute('data-plain') ? '' : '+');
     });
     filters.forEach(function(btn){
       var f = btn.getAttribute('data-filter'), n = 0, span = btn.querySelector('span');
