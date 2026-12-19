@@ -120,17 +120,10 @@
     });
   })();
 
-  /* ---------- BRAND SEALS (logo placeholders) ---------- */
-  var sealN = 0, NS = 'http://www.w3.org/2000/svg';
+  /* ---------- EMPLOYER SEALS ---------- */
+  var sealN = 0;
   function ym(v){ if(v === 'now'){ var d = new Date(); return d.getFullYear()*12 + d.getMonth(); } var a = v.split('-'); return (+a[0])*12 + (+a[1]-1); }
   function buildSeals(root){
-    (root || document).querySelectorAll('.seal[data-ring]:not([data-built])').forEach(function(el){
-      var id = 'sealp' + (++sealN);
-      el.insertAdjacentHTML('afterbegin', '<svg class="seal-ring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="' + id +
-        '" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#' + id +
-        '" textLength="292" lengthAdjust="spacing">' + el.getAttribute('data-ring') + '</textPath></text></svg>');
-      el.setAttribute('data-built', '');
-    });
     var start = ym(document.documentElement.getAttribute('data-career-start') || '2023-03'), now = ym('now'), total = Math.max(1, now - start);
     (root || document).querySelectorAll('.seal--tenure:not([data-built])').forEach(function(el){
       var gid = 'sealg' + (++sealN), from = ym(el.getAttribute('data-from')), to = ym(el.getAttribute('data-to') || 'now');
@@ -149,59 +142,6 @@
   }, {threshold:.5}) : null;
   window.buildSeals = buildSeals;
   buildSeals();
-
-  /* ---------- CASE-STUDY SHEET ---------- */
-  var ovl = document.getElementById('sheet');
-  if(ovl){
-    var body = ovl.querySelector('[data-sheet-body]'), title = ovl.querySelector('[data-sheet-title]');
-    var lastFocus = null, openId = null;
-    function open(id, push){
-      var tpl = document.getElementById('case-'+id);
-      if(!tpl) return;
-      lastFocus = document.activeElement;
-      body.innerHTML = '';
-      body.appendChild(tpl.content.cloneNode(true));
-      paintIcons(body);
-      buildSeals(body);
-      var h = body.querySelector('h2'); title.textContent = h ? h.textContent : '';
-      ovl.classList.add('open'); ovl.setAttribute('aria-hidden','false');
-      document.body.classList.add('locked');
-      ovl.querySelector('.sheet').scrollTop = 0;
-      openId = id;
-      if(push !== false && location.hash !== '#'+id) history.pushState(null,'','#'+id);
-      setTimeout(function(){ ovl.querySelector('.sheet-x').focus(); }, 60);
-    }
-    function close(push){
-      if(!openId) return;
-      ovl.classList.remove('open'); ovl.setAttribute('aria-hidden','true');
-      document.body.classList.remove('locked');
-      openId = null;
-      setTimeout(function(){ body.innerHTML=''; }, 350);
-      if(push !== false && location.hash) history.pushState(null,'',location.pathname + location.search);
-      if(lastFocus) lastFocus.focus();
-    }
-    document.querySelectorAll('[data-case]').forEach(function(card){
-      card.addEventListener('click', function(e){ e.preventDefault(); open(card.getAttribute('data-case')); });
-    });
-    ovl.addEventListener('click', function(e){ if(e.target === ovl || e.target.closest('.sheet-x')) close(); });
-    document.addEventListener('keydown', function(e){
-      if(!openId) return;
-      if(e.key === 'Escape') close();
-      if(e.key === 'Tab'){
-        var f = ovl.querySelectorAll('a[href],button,iframe,[tabindex]:not([tabindex="-1"])');
-        if(!f.length) return;
-        var first=f[0], last=f[f.length-1];
-        if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
-        else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
-      }
-    });
-    function fromHash(){
-      var id = location.hash.slice(1);
-      if(id && document.getElementById('case-'+id)) open(id, false); else close(false);
-    }
-    window.addEventListener('popstate', fromHash);
-    fromHash();
-  }
 
   /* ---------- 3D DEPTH (desktop pointers only) ---------- */
   var FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -300,7 +240,7 @@
 
   /* ---------- ASK AI ---------- */
   window.openAIBrief = function(){
-      var p = "You are a recruiter's assistant. Give a sharp candidate brief on Manmathnath Mahanta, a Business Analyst / Product Owner (" + exp + " years, Kolkata, India) targeting MNC and product roles.\n\nFacts:\n- Bridges business and engineering: requirement gathering, customer discovery, PRD/BRD/FRD/SRS, user stories, UML, process mapping, UAT, Agile/Scrum, Product Owner.\n- Currently sole BA across multiple concurrent product builds at Tech Exactly, working directly with clients across multiple industries.\n- Uses AI-assisted tools to accelerate documentation, validation and productivity.\n- Client products: Dalilok (AI mental-health app, healthcare, crisis-safety design), Galway Safe App (passive, privacy-first public-safety app), WasteOrbit (multi-tenant industrial waste SaaS), E2P Motorsports (event-comms app with role-based access).\n- Self-initiated product concept: Conversation-to-Commerce, an AI that detects food-ordering intent in a social comment and completes the order in a private DM, with a product case study and a clickable prototype.\n- Flagship at Sai Paramount: hitch, a BBPS-integrated bill payment app (electricity, mobile, DTH, FASTag, LPG, insurance, loan repayments, rent) with full RBI/BBPS compliance, plus a RuPay prepaid card he took through to go-live (KYC, card issuance, loading money, limits, block/unblock). Also defined a real-time credit-card rent payment feature over IMPS.\n- At Tech Exactly: specified Dalilok's four-tier subscription model (Guest, Free, Basic, Premium) with RevenueCat billing.\n- Analysis: wrote 34 user stories across 10 modules for a banking loan origination lifecycle; a 26.54% churn rate and identified retention drivers (analytics project).\n- Analytics: SQL (joins, CTEs, window functions), Power BI, Advanced Excel, KPI design.\n- Payments & compliance: RuPay prepaid card, BBPS, IMPS, RBI/BBPS compliance, API validation, payment gateway requirements.\n- Tools: JIRA, Confluence, Figma, MS Office Suite, Google Workspace.\n- Education: MBA - Business Analysis, Lovely Professional University (Online), Mar 2026-Present; B.Sc., North Odisha University, 2022.\n- Certifications: Business Analysis (Microsoft), Data Analytics Professional Certificate (Google), Power BI Data Analytics 2.0 (CodeBasics), SQL Beginner to Advanced (CodeBasics), Agile Requirements (LinkedIn Learning), Excel Beginner to Advanced (CodeBasics).\n- Experience: Tech Exactly (Mar 2026-Present), Sai Paramount IT (Jul 2024-Mar 2026), GEEMSCO (Mar 2023-Jul 2024).\n\nWrite: Why he stands out (3-4 bullets), What he brings (3-4 bullets), Proof of work (4-5 bullets), Bottom line (1 sentence). Every bullet has a specific fact. Under 200 words.";
+      var p = "You are a recruiter's assistant. Give a sharp candidate brief on Manmathnath Mahanta, a Business Analyst / Product Owner (" + exp + " years, Kolkata, India) targeting MNC and product roles.\n\nFacts:\n- Bridges business and engineering: requirement gathering, customer discovery, PRD/BRD/FRD/SRS, user stories, UML, process mapping, UAT, Agile/Scrum, Product Owner.\n- Currently sole BA across multiple concurrent product builds at Tech Exactly, working directly with clients across multiple industries.\n- Uses AI-assisted tools to accelerate documentation, validation and productivity.\n- Client products: an AI mental-health support app (healthcare, crisis-safety design), a passive, privacy-first public-safety app, a multi-tenant industrial waste-management SaaS platform, an event communication app for a motorsport events group, with role-based access.\n- Self-initiated product concept: Conversation-to-Commerce, an AI that detects food-ordering intent in a social comment and completes the order in a private DM, with a product case study and a clickable prototype.\n- Flagship at Sai Paramount: a BBPS-integrated bill payment app with 24 bill payment categories (electricity, mobile, DTH, FASTag, LPG, insurance, loan repayments, rent) with full RBI/BBPS compliance, plus a RuPay prepaid card he took through to go-live (KYC, card issuance, loading money, limits, block/unblock). Also defined a real-time credit-card rent payment feature over IMPS.\n- At Tech Exactly: specified the AI mental-health app's four-tier subscription model (Guest, Free, Basic, Premium) with RevenueCat billing.\n- Analysis: wrote 34 user stories across 10 modules for a banking loan origination lifecycle; a 26.54% churn rate and identified retention drivers (analytics project).\n- Analytics: SQL (joins, CTEs, window functions), Power BI, Advanced Excel, KPI design.\n- Payments & compliance: RuPay prepaid card, BBPS, IMPS, RBI/BBPS compliance, API validation, payment gateway requirements.\n- Tools: JIRA, Confluence, Figma, MS Office Suite, Google Workspace.\n- Education: MBA - Business Analysis, Lovely Professional University (Online), Mar 2026-Present; B.Sc., North Odisha University, 2022.\n- Certifications: Business Analysis (Microsoft), Data Analytics Professional Certificate (Google), Power BI Data Analytics 2.0 (CodeBasics), SQL Beginner to Advanced (CodeBasics), Agile Requirements (LinkedIn Learning), Excel Beginner to Advanced (CodeBasics).\n- Experience: Tech Exactly (Mar 2026-Present), Sai Paramount IT (Jul 2024-Mar 2026), GEEMSCO (Mar 2023-Jul 2024).\n\nWrite: Why he stands out (3-4 bullets), What he brings (3-4 bullets), Proof of work (4-5 bullets), Bottom line (1 sentence). Every bullet has a specific fact. Under 200 words.";
       window.open('https://chatgpt.com/?q=' + encodeURIComponent(p), '_blank', 'noopener');
   };
   // "Ask AI" buttons open the on-page assistant when it exists, otherwise go straight to ChatGPT

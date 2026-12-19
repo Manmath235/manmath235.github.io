@@ -236,13 +236,5 @@
     if(e.target.closest && e.target.closest('[data-askai]')) return;
     close();
   });
-  // keep the bot clear of the case-study sheet
-  var sheet = document.getElementById('sheet');
-  if(sheet && 'MutationObserver' in window){
-    var syncSheet = function(){ var on = sheet.classList.contains('open'); root.classList.toggle('mb--away', on); if(on){ hideBubble(); close(); } };
-    new MutationObserver(syncSheet).observe(sheet, {attributes:true, attributeFilter:['class']});
-    syncSheet();
-  }
-
   window.MBot = { open: open, close: close, say: say };
 })();
