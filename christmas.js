@@ -29,7 +29,7 @@
     }
 
     // snow caps on cards
-    document.querySelectorAll('.proj,.metric-card,.step,.role').forEach(function(c){
+    document.querySelectorAll('.hdr-in,.proj,.metric-card,.step,.role,.value,.portrait-card,.chip-float,.hero-stats,.peek,.callout,.doc-video,.section.dark > .wrap').forEach(function(c){
       if(getComputedStyle(c).position==='static') c.style.position='relative';
       c.insertBefore(el('span','xmas-cap'),c.firstChild);
     });
@@ -44,31 +44,52 @@
       s.setAttribute('aria-hidden','true'); body.appendChild(s);
     }
 
-    // snow canvas
-    var cv=el('canvas'); cv.id='xmas-snow'; cv.setAttribute('aria-hidden','true'); body.appendChild(cv);
-    var ctx=cv.getContext('2d'), W=0,H=0,flakes=[],raf=null,dpr=Math.min(window.devicePixelRatio||1,2);
-    function size(){ W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0); }
-    function make(){
-      var count=Math.min(140,Math.round(W/9)); flakes=[];
-      for(var i=0;i<count;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.9+.4,s:Math.random()*Math.PI*2,sw:Math.random()*.02+.005,big:Math.random()<.08});
+    // snow: one canvas per section, behind the content, so flakes fall BEHIND text and cards
+    var hosts=[], dpr=Math.min(window.devicePixelRatio||1,2), W=innerWidth, H=innerHeight, flakes=[], raf=null;
+    function addHost(host,fixed){
+      var cv=el('canvas','xmas-cv'+(fixed?' fixed':'')); cv.setAttribute('aria-hidden','true');
+      if(!fixed) host.classList.add('xmas-host');
+      host.insertBefore(cv,host.firstChild);
+      hosts.push({host:host,cv:cv,ctx:cv.getContext('2d'),fixed:fixed,light:false});
     }
+    var secs=document.querySelectorAll('main > section, .ftr');
+    if(document.querySelector('.hdr')&&secs.length){ secs.forEach(function(x){ addHost(x,false); }); }
+    else { document.documentElement.classList.add('xmas-fixed'); addHost(document.body,true); }
+
+    function bgLight(node){
+      while(node){ var c=getComputedStyle(node).backgroundColor, m=c.match(/[\d.]+/g);
+        if(m&&(m.length<4||+m[3]>.5)){ return (.299*m[0]+.587*m[1]+.114*m[2])>150; } node=node.parentElement; }
+      return true;
+    }
+    function size(){
+      W=innerWidth;H=innerHeight;
+      hosts.forEach(function(h){ h.cv.width=Math.round((h.fixed?W:h.host.clientWidth)*dpr); h.cv.height=Math.round(H*dpr); h.ctx.setTransform(dpr,0,0,dpr,0,0); });
+      var n=Math.min(130,Math.round(W/9)); flakes=[];
+      for(var i=0;i<n;i++) flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,v:Math.random()*.9+.4,s:Math.random()*6.28,sw:Math.random()*.02+.005,big:Math.random()<.08});
+    }
+    var tick=0;
     function frame(){
-      ctx.clearRect(0,0,W,H);
-      for(var i=0;i<flakes.length;i++){
-        var f=flakes[i]; f.y+=f.v; f.s+=f.sw; f.x+=Math.sin(f.s)*.5;
-        if(f.y>H+10){f.y=-10;f.x=Math.random()*W;} if(f.x>W+10)f.x=-10; if(f.x<-10)f.x=W+10;
-        var lt=document.documentElement.getAttribute('data-theme')==='light'; ctx.globalAlpha=lt?.9:.55+f.r/6; ctx.fillStyle=lt?'#9cc3f0':'#fff'; ctx.shadowColor=lt?'rgba(60,110,190,.7)':'rgba(120,170,255,.8)'; ctx.shadowBlur=4;
-        if(f.big){ ctx.font=(f.r*5+8)+'px serif'; ctx.fillText('❄',f.x,f.y); }
-        else { ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,6.283); ctx.fill(); }
-      }
+      for(var i=0;i<flakes.length;i++){ var f=flakes[i]; f.y+=f.v; f.s+=f.sw; f.x+=Math.sin(f.s)*.5;
+        if(f.y>H+10){f.y=-10;f.x=Math.random()*W;} if(f.x>W+10)f.x=-10; if(f.x<-10)f.x=W+10; }
+      var recolor=(tick++%90===0);
+      hosts.forEach(function(h){
+        var hr=h.fixed?{top:0,bottom:H}:h.host.getBoundingClientRect();
+        if(hr.bottom<0||hr.top>H) return;
+        if(recolor) h.light=bgLight(h.host);
+        var top=h.fixed?0:h.cv.getBoundingClientRect().top, ctx=h.ctx;
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle=h.light?'#8fb9ee':'#fff'; ctx.shadowColor=h.light?'rgba(60,110,190,.7)':'rgba(120,170,255,.8)'; ctx.shadowBlur=4;
+        for(var j=0;j<flakes.length;j++){ var f=flakes[j], y=f.y-top; if(y<-12||y>H+12) continue;
+          ctx.globalAlpha=h.light?.9:.55+f.r/6;
+          if(f.big){ ctx.font=(f.r*5+8)+'px serif'; ctx.fillText('\u2744',f.x,y); }
+          else { ctx.beginPath(); ctx.arc(f.x,y,f.r,0,6.283); ctx.fill(); } }
+      });
       raf=requestAnimationFrame(frame);
     }
-    function start(){ cv.style.display=''; if(!raf&&!reduce) raf=requestAnimationFrame(frame); }
-    function stop(){ cancelAnimationFrame(raf); raf=null; ctx.clearRect(0,0,W,H); cv.style.display='none'; }
-    size(); make();
-    addEventListener('resize',function(){ size(); make(); });
+    function start(){ if(!raf&&!reduce) raf=requestAnimationFrame(frame); }
+    size(); start();
+    addEventListener('resize',function(){ size(); });
     document.addEventListener('visibilitychange',function(){ if(document.hidden){cancelAnimationFrame(raf);raf=null;} else start(); });
-    start();
 
     // one-time Santa greeting
     var seen=false; try{ seen=sessionStorage.getItem('xmas-toast')==='1'; }catch(e){}

@@ -9,8 +9,13 @@
 .xmas .btn--primary{box-shadow:0 10px 24px -12px rgba(200,16,46,.8)}
 .xmas .btn--primary:hover{box-shadow:0 16px 32px -12px rgba(200,16,46,.85)}
 
-/* snow canvas */
-#xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
+/* snow canvases sit behind content: each section is its own layer, its content is lifted above the snow */
+.xmas-cv{position:sticky;top:0;display:block;width:100%;height:100vh;margin:0 0 -100vh;z-index:0;pointer-events:none}
+.xmas-cv.fixed{position:fixed;inset:0;height:100%;margin:0}
+.xmas-host{position:relative;isolation:isolate;overflow:clip}
+.xmas-host > .wrap{position:relative;z-index:1}
+.xmas-fixed article,.xmas-fixed .main,.xmas-fixed .top{position:relative;z-index:1}
+.xmas-fixed .top{position:sticky}
 
 /* string lights */
 .xmas-lights{position:fixed;top:0;left:0;right:0;height:34px;z-index:130;pointer-events:none;display:flex;justify-content:space-between;overflow:hidden;
@@ -40,10 +45,11 @@
 
 /* snow caps on cards and the header bar */
 .card,.case,.glass-light,.glass-dark,.metric-card,.role,.proj,.post{position:relative}
-.xmas-cap{position:absolute;left:-2px;right:-2px;top:-7px;height:14px;pointer-events:none;z-index:3;
-  background:#fff;border-radius:14px 14px 10px 10px;
-  -webkit-mask:radial-gradient(circle 7px at 14px 14px,transparent 98%,#000) 0 0/28px 100% repeat-x;mask:radial-gradient(circle 7px at 14px 14px,transparent 98%,#000) 0 0/28px 100% repeat-x;
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}
+.xmas-cap{position:absolute;left:16px;right:16px;top:-9px;height:20px;pointer-events:none;z-index:6;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20' viewBox='0 0 64 20'%3E%3Cpath d='M0 0H64V11C64 16 58 17 54 13C50 20 40 20 37 13C33 18 24 18 22 12C18 17 8 17 6 11C3 14 1 13 0 11Z' fill='%23fff'/%3E%3Cpath d='M0 0H64V3H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/64px 20px;
+  filter:drop-shadow(0 2px 1.5px rgba(40,70,120,.35))}
+.xmas .hdr-in>.xmas-cap{top:-8px;left:10px;right:10px;border-radius:12px 12px 0 0}
+.chip-float>.xmas-cap{left:8px;right:8px;height:14px;top:-7px;background-size:44px 14px}
 
 /* footer snow drift */
 .xmas-drift{position:relative;height:46px;margin-top:-1px;pointer-events:none;
