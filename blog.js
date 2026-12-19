@@ -35,7 +35,7 @@
   if(b){
     var f=[].slice.call(b.querySelectorAll('textarea')), out=b.querySelector('.bout');
     var defaults=f.map(function(t){ return t.value; });
-    var labels=['You are','Context:','Task:','Format:','Constraints:'], colors=['#046A38','#E34222','#046A38','#E34222','#046A38'];
+    var labels=['You are','Context:','Task:','Format:','Constraints:'], colors=['#5FD39A','#E34222','#5FD39A','#E34222','#5FD39A'];
     function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
     function render(){
       out.innerHTML=f.map(function(t,i){
