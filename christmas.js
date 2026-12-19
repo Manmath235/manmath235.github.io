@@ -29,7 +29,7 @@
     }
 
     // snow caps on cards
-    document.querySelectorAll('.hdr-in,.proj,.metric-card,.step,.role,.value,.portrait-card,.chip-float,.hero-stats,.peek,.callout,.doc-video,.section.dark > .wrap').forEach(function(c){
+    document.querySelectorAll('.hdr-in,.proj,.portrait-card').forEach(function(c){
       if(getComputedStyle(c).position==='static') c.style.position='relative';
       c.insertBefore(el('span','xmas-cap'),c.firstChild);
     });

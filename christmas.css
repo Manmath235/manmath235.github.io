@@ -45,8 +45,8 @@
 
 /* snow caps on cards and the header bar */
 .card,.case,.glass-light,.glass-dark,.metric-card,.role,.proj,.post{position:relative}
-.xmas-cap{position:absolute;left:16px;right:16px;top:-9px;height:20px;pointer-events:none;z-index:6;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20' viewBox='0 0 64 20'%3E%3Cpath d='M0 0H64V11C64 16 58 17 54 13C50 20 40 20 37 13C33 18 24 18 22 12C18 17 8 17 6 11C3 14 1 13 0 11Z' fill='%23fff'/%3E%3Cpath d='M0 0H64V3H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/64px 20px;
+.xmas-cap{position:absolute;left:16px;right:16px;top:-9px;height:14px;pointer-events:none;z-index:6;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20' viewBox='0 0 64 20'%3E%3Cpath d='M0 0H64V11C64 16 58 17 54 13C50 20 40 20 37 13C33 18 24 18 22 12C18 17 8 17 6 11C3 14 1 13 0 11Z' fill='%23fff'/%3E%3Cpath d='M0 0H64V3H0Z' fill='%23fff'/%3E%3C/svg%3E") repeat-x 0 0/64px 14px;
   filter:drop-shadow(0 2px 1.5px rgba(40,70,120,.35))}
 .xmas .hdr-in>.xmas-cap{top:-8px;left:10px;right:10px;border-radius:12px 12px 0 0}
 .chip-float>.xmas-cap{left:8px;right:8px;height:14px;top:-7px;background-size:44px 14px}
