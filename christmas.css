@@ -1,14 +1,13 @@
 /* Christmas theme: red and green accents, snow, lights, Santa hat, sleigh. Remove the two tags (christmas.css / christmas.js) from each page to turn it off. */
-:root{
+:root.xmas{
   --xmas-red:#C8102E; --xmas-red-2:#E8384F; --xmas-green:#0B6B3A; --xmas-gold:#F5C542;
   --orange:#E0213D; --orange-ink:#B3122B; --orange-soft:#FFE9EC;
   --grad:linear-gradient(135deg,#B20F28 0%,#D91E3A 50%,#F0455B 100%);
   --grad-btn:linear-gradient(135deg,#A50E25 0%,#C8102E 100%);
 }
-html[data-theme="dark"] .dark,html[data-theme="dark"] body{background-image:none}
-.hero.dark{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(200,16,46,.28),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(11,107,58,.30),transparent 60%)}
-.btn--primary{box-shadow:0 10px 24px -12px rgba(200,16,46,.8)}
-.btn--primary:hover{box-shadow:0 16px 32px -12px rgba(200,16,46,.85)}
+.xmas .hero.dark{background-image:radial-gradient(1200px 500px at 85% -10%,rgba(200,16,46,.28),transparent 60%),radial-gradient(900px 500px at 0% 110%,rgba(11,107,58,.30),transparent 60%)}
+.xmas .btn--primary{box-shadow:0 10px 24px -12px rgba(200,16,46,.8)}
+.xmas .btn--primary:hover{box-shadow:0 16px 32px -12px rgba(200,16,46,.85)}
 
 /* snow canvas */
 #xmas-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:120}
@@ -27,7 +26,7 @@ html[data-theme="dark"] .dark,html[data-theme="dark"] body{background-image:none
 /* santa hat on the logo */
 .brand{position:relative}
 .xmas-hat{position:absolute;left:-7px;top:-13px;width:30px;height:26px;transform:rotate(-18deg);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3));z-index:2}
-.brand small{color:#ff9aa8!important}
+.xmas .brand small{color:#ff9aa8!important}
 
 /* hero extras */
 .xmas-wish{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.82rem;letter-spacing:.02em;
@@ -37,7 +36,7 @@ html[data-theme="dark"] .dark,html[data-theme="dark"] body{background-image:none
 @keyframes xmas-wob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
 
 /* heading sparkle */
-h1 .grad-text{background:linear-gradient(120deg,#ff5c73,#ffd36b 45%,#7be0a1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.xmas h1 .grad-text{background:linear-gradient(120deg,#ff5c73,#ffd36b 45%,#7be0a1);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
 /* snow caps on cards and the header bar */
 .card,.case,.glass-light,.glass-dark,.metric-card,.role,.proj,.post{position:relative}
@@ -58,21 +57,13 @@ h1 .grad-text{background:linear-gradient(120deg,#ff5c73,#ffd36b 45%,#7be0a1);-we
 @keyframes xmas-fly{0%{transform:translate(0,0)}45%{transform:translate(calc(50vw + 160px),-18px)}100%{transform:translate(calc(100vw + 340px),14px)}}
 @media(max-width:700px){.xmas-sleigh{width:170px;top:92px}}
 
-/* floating widgets */
-.xmas-ctl{position:fixed;left:14px;bottom:14px;z-index:160;display:flex;gap:8px;align-items:center}
-.xmas-btn{height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);cursor:pointer;font:700 .8rem/1 inherit;font-family:inherit;color:#fff;
-  background:linear-gradient(135deg,#A50E25,#0B6B3A);box-shadow:0 10px 26px -12px rgba(0,0,0,.6)}
-.xmas-btn:hover{filter:brightness(1.12)}
-.xmas-count{font:700 .78rem/1 inherit;font-family:inherit;color:#fff;padding:10px 14px;border-radius:999px;background:rgba(10,19,36,.82);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@media(max-width:860px){.xmas-ctl{bottom:calc(150px + env(safe-area-inset-bottom));left:12px;flex-direction:column;align-items:flex-start}.xmas-count{display:none}}
-
 /* santa popup */
 .xmas-toast{position:fixed;right:18px;bottom:76px;z-index:165;max-width:280px;padding:14px 16px 14px 14px;border-radius:16px;color:#fff;font-size:.88rem;line-height:1.45;
   background:linear-gradient(135deg,#A50E25,#0B6B3A);border:1px solid rgba(255,255,255,.3);box-shadow:0 20px 50px -18px rgba(0,0,0,.7);display:flex;gap:10px;align-items:flex-start;
   animation:xmas-pop .5s cubic-bezier(.2,1.4,.4,1) both}
 .xmas-toast button{background:none;border:0;color:#fff;font-size:1.2rem;line-height:1;cursor:pointer;opacity:.8;padding:0 0 0 4px}
 @keyframes xmas-pop{from{transform:translateY(20px) scale(.9);opacity:0}to{transform:none;opacity:1}}
-@media(max-width:860px){.xmas-toast{right:12px;left:12px;max-width:none;bottom:calc(210px + env(safe-area-inset-bottom))}}
+@media(max-width:860px){.xmas-toast{right:12px;left:12px;max-width:none;bottom:calc(100px + env(safe-area-inset-bottom))}}
 
 @media(prefers-reduced-motion:reduce){
   .xmas-lights i,.xmas-wish .sp{animation:none}

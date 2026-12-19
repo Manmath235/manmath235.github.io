@@ -2,6 +2,8 @@
    Loaded in <head> without defer so the theme is set before the page paints. */
 (function(){
   var KEY = 'theme-mode', root = document.documentElement;
+  // Christmas theme runs through December only; it switches itself off on 1 January.
+  if(new Date().getMonth() === 11) root.classList.add('xmas');
   function stored(){ try { var m = localStorage.getItem(KEY); return (m === 'light' || m === 'dark') ? m : 'auto'; } catch(e){ return 'auto'; } }
   function byClock(){ var h = new Date().getHours(); return (h >= 7 && h < 19) ? 'light' : 'dark'; }
   function apply(){

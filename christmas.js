@@ -1,7 +1,8 @@
 /* Christmas theme: snowfall, string lights, Santa hat, sleigh, countdown, snow caps. */
 (function(){
-  var KEY='xmas-snow', reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function on(){ try{ return localStorage.getItem(KEY)!=='off'; }catch(e){ return true; } }
+  // December only: theme.js sets the 'xmas' class on <html>. From 1 January nothing runs.
+  if(!document.documentElement.classList.contains('xmas')) return;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(t,c,h){ var e=document.createElement(t); if(c)e.className=c; if(h)e.innerHTML=h; return e; }
 
   function init(){
@@ -43,23 +44,6 @@
       s.setAttribute('aria-hidden','true'); body.appendChild(s);
     }
 
-    // controls: snow toggle + countdown
-    var ctl=el('div','xmas-ctl');
-    var btn=el('button','xmas-btn'); btn.type='button';
-    function label(){ btn.textContent=on()?'❄️ Snow: on':'❄️ Snow: off'; btn.setAttribute('aria-pressed',on()); }
-    label(); ctl.appendChild(btn);
-    var cd=el('span','xmas-count'); ctl.appendChild(cd);
-    body.appendChild(ctl);
-    function countdown(){
-      var now=new Date(), y=now.getFullYear(), xm=new Date(y,11,25);
-      var d=new Date(y,now.getMonth(),now.getDate());
-      var days=Math.round((xm-d)/864e5);
-      if(days<0){ cd.textContent='🎆 Happy New Year!'; }
-      else if(days===0){ cd.textContent='🎁 It\'s Christmas Day!'; }
-      else cd.textContent='🎄 '+days+' day'+(days>1?'s':'')+' to Christmas';
-    }
-    countdown();
-
     // snow canvas
     var cv=el('canvas'); cv.id='xmas-snow'; cv.setAttribute('aria-hidden','true'); body.appendChild(cv);
     var ctx=cv.getContext('2d'), W=0,H=0,flakes=[],raf=null,dpr=Math.min(window.devicePixelRatio||1,2);
@@ -83,12 +67,8 @@
     function stop(){ cancelAnimationFrame(raf); raf=null; ctx.clearRect(0,0,W,H); cv.style.display='none'; }
     size(); make();
     addEventListener('resize',function(){ size(); make(); });
-    document.addEventListener('visibilitychange',function(){ if(document.hidden){cancelAnimationFrame(raf);raf=null;} else if(on()) start(); });
-    if(on()) start(); else stop();
-    btn.addEventListener('click',function(){
-      try{ localStorage.setItem(KEY,on()?'off':'on'); }catch(e){}
-      label(); if(on()) start(); else stop();
-    });
+    document.addEventListener('visibilitychange',function(){ if(document.hidden){cancelAnimationFrame(raf);raf=null;} else start(); });
+    start();
 
     // one-time Santa greeting
     var seen=false; try{ seen=sessionStorage.getItem('xmas-toast')==='1'; }catch(e){}
