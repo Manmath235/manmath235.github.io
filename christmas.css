@@ -53,9 +53,11 @@
 .xmas-ground{position:fixed;left:0;right:0;bottom:0;height:10px;z-index:119;pointer-events:none;background:linear-gradient(#fff,#e8f0fa);border-radius:10px 10px 0 0;opacity:.9}
 
 /* sleigh */
-.xmas-sleigh{position:fixed;top:70px;left:-320px;width:260px;z-index:125;pointer-events:none;font-size:0;animation:xmas-fly 22s linear 3s infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-@keyframes xmas-fly{0%{transform:translate(0,0)}45%{transform:translate(calc(50vw + 160px),-18px)}100%{transform:translate(calc(100vw + 340px),14px)}}
-@media(max-width:700px){.xmas-sleigh{width:170px;top:92px}}
+.xmas-sleigh{position:fixed;top:64px;left:-400px;width:330px;z-index:125;pointer-events:none;font-size:0;animation:xmas-fly 22s linear 3s infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@keyframes xmas-fly{0%{transform:translate(0,0)}45%{transform:translate(calc(50vw + 200px),-18px)}100%{transform:translate(calc(100vw + 420px),14px)}}
+@media(max-width:700px){.xmas-sleigh{width:210px;top:92px;left:-260px}}
+.xmas-sleigh .bob{animation:xmas-bob .5s ease-in-out infinite alternate}.xmas-sleigh .b2{animation-delay:.25s}
+@keyframes xmas-bob{from{transform:translateY(-2px)}to{transform:translateY(3px)}}
 
 /* santa popup */
 .xmas-toast{position:fixed;right:18px;bottom:76px;z-index:165;max-width:280px;padding:14px 16px 14px 14px;border-radius:16px;color:#fff;font-size:.88rem;line-height:1.45;
