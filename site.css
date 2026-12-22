@@ -954,6 +954,7 @@ picture{display:contents} /* WebP wrapper: lay out the inner img as if unwrapped
 /* ---------- full-page case studies ---------- */
 .case-page{padding-top:118px}
 .case-wrap{max-width:900px}
+.case-wrap h1{font-size:clamp(1.9rem,3.6vw,2.85rem)}
 .case-wrap .crumbs{margin-bottom:22px}
 .case-wrap .sheet-in{padding:0}
 .case-back{margin-top:44px}
