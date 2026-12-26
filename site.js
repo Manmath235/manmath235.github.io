@@ -4,6 +4,7 @@
 
   /* ---------- ICONS (inline SVG, no external icon font) ---------- */
   var P = {
+    'arrow-left':'<path d="M19 12H5M11 6l-6 6 6 6"/>',
     'arrow-right':'<path d="M5 12h14M13 6l6 6-6 6"/>',
     'arrow-up-right':'<path d="M7 17 17 7M8 7h9v9"/>',
     'download':'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
@@ -83,15 +84,6 @@
   function onScroll(){ if(hdr) hdr.classList.toggle('scrolled', window.scrollY > 12); }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  /* ---------- REVEAL ---------- */
-  var rv = document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window && !RM){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
-    rv.forEach(function(el){ io.observe(el); });
-  } else { rv.forEach(function(el){ el.classList.add('in'); }); }
-
   /* ---------- PROJECT FILTER ---------- */
   var filters = document.querySelectorAll('[data-filter]');
   filters.forEach(function(btn){
@@ -143,104 +135,61 @@
   window.buildSeals = buildSeals;
   buildSeals();
 
-  /* ---------- 3D DEPTH (desktop pointers only) ---------- */
-  var FINE = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if(FINE && !RM){
-    // tilt cards with a moving glare
-    document.querySelectorAll('[data-tilt]').forEach(function(el){
-      var max = parseFloat(el.getAttribute('data-tilt-max')) || 7;
-      el.addEventListener('pointerenter', function(){ el.classList.add('tilting'); });
-      el.addEventListener('pointermove', function(e){
-        var r = el.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        el.style.transform = 'perspective(1000px) rotateX(' + ((.5 - y) * max).toFixed(2) + 'deg) rotateY(' + ((x - .5) * max).toFixed(2) + 'deg) translateY(-6px)';
-        el.style.setProperty('--mx', (x*100).toFixed(1) + '%');
-        el.style.setProperty('--my', (y*100).toFixed(1) + '%');
-      });
-      el.addEventListener('pointerleave', function(){ el.classList.remove('tilting'); el.style.transform = ''; });
-    });
+  /* ---------- MARKED-UP BRIEF ----------
+     The page ships with the marks visible. On arrival they are drawn in once; the buttons switch between the two versions. */
+  var brief = document.querySelector('.brief');
+  if(brief){
+    var views = brief.querySelectorAll('[data-set]');
+    var show = function(v, play){
+      brief.classList.toggle('play', !!play);
+      brief.setAttribute('data-view', v);
+      views.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-set') === v ? 'true' : 'false'); });
+    };
+    var touched = false;
+    views.forEach(function(b){ b.addEventListener('click', function(){ touched = true; show(b.getAttribute('data-set'), b.getAttribute('data-set') === 'specified' && !RM); }); });
+    if(!RM && 'IntersectionObserver' in window){
+      show('asked');
+      new IntersectionObserver(function(es, o){
+        if(!es[0].isIntersecting) return;
+        o.disconnect(); setTimeout(function(){ if(!touched) show('specified', true); }, 700);
+      }, {threshold:.35}).observe(brief.querySelector('.brief-text'));
+    }
+  }
 
-    // sections with parallax: portrait, chips, 3D stages, cursor light on orbs
-    document.querySelectorAll('[data-parallax]').forEach(function(sec){
-      var card = sec.querySelector('.portrait-card');
-      var chips = sec.querySelectorAll('[data-depth]');
-      var stage = sec.querySelector('.stage');
-      var orbs = sec.querySelector('.orbs');
-      var raf = 0, ev = null;
-      function paint(){
-        raf = 0; if(!ev) return;
-        var r = sec.getBoundingClientRect();
-        var px = Math.max(-1, Math.min(1, ((ev.clientX - r.left) / r.width - .5) * 2));
-        var py = Math.max(-1, Math.min(1, ((ev.clientY - r.top) / r.height - .5) * 2));
-        if(card){
-          card.style.setProperty('--rx', (-py*6).toFixed(2) + 'deg');
-          card.style.setProperty('--ry', (px*8).toFixed(2) + 'deg');
-          var cr = card.getBoundingClientRect();
-          card.style.setProperty('--mx', ((ev.clientX - cr.left) / cr.width * 100).toFixed(1) + '%');
-          card.style.setProperty('--my', ((ev.clientY - cr.top) / cr.height * 100).toFixed(1) + '%');
-        }
-        chips.forEach(function(c){
-          var d = parseFloat(c.getAttribute('data-depth')) || 20;
-          c.style.setProperty('--dx', (px*d).toFixed(1) + 'px');
-          c.style.setProperty('--dy', (py*d*.6).toFixed(1) + 'px');
+  /* ---------- SKILLS BOARD ----------
+     Each skill lists its projects as links. Opening a skill lights the same projects on the board and brings them to the front. */
+  var trace = document.querySelector('.trace');
+  if(trace){
+    var sks = trace.querySelectorAll('.sk'), tiles = trace.querySelectorAll('.board a'), board = trace.querySelector('.board');
+    sks.forEach(function(s){
+      var b = s.querySelector('button');
+      b.addEventListener('click', function(){
+        var y = b.getBoundingClientRect().top;
+        sks.forEach(function(o){ o.classList.toggle('open', o === s); o.querySelector('button').setAttribute('aria-expanded', o === s ? 'true' : 'false'); });
+        var refs = [].map.call(s.querySelectorAll('.sk-in a'), function(a){ return a.getAttribute('href'); });
+        var was = [].map.call(tiles, function(t){ return t.getBoundingClientRect(); });
+        tiles.forEach(function(t){ t.classList.toggle('on', refs.indexOf(t.getAttribute('href')) > -1); });
+        [true, false].forEach(function(on){ tiles.forEach(function(t){ if(t.classList.contains('on') === on) board.appendChild(t.parentNode); }); });
+        if(!RM && was[0].width) tiles.forEach(function(t, i){
+          var r = t.getBoundingClientRect(), dx = was[i].left - r.left, dy = was[i].top - r.top;
+          if(dx || dy) t.animate([{transform: 'translate(' + dx + 'px,' + dy + 'px)'}, {transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)'});
         });
-        if(stage){ stage.style.setProperty('--px', px.toFixed(3)); stage.style.setProperty('--py', py.toFixed(3)); }
-        if(orbs){ orbs.style.setProperty('--sx', (ev.clientX - r.left) + 'px'); orbs.style.setProperty('--sy', (ev.clientY - r.top) + 'px'); }
-      }
-      sec.addEventListener('pointermove', function(e){ ev = e; if(!raf) raf = requestAnimationFrame(paint); });
-      sec.addEventListener('pointerleave', function(){
-        ev = null;
-        if(card){ card.style.setProperty('--rx','0deg'); card.style.setProperty('--ry','0deg'); }
-        chips.forEach(function(c){ c.style.setProperty('--dx','0px'); c.style.setProperty('--dy','0px'); });
-        if(stage){ stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); }
-        if(orbs){ orbs.style.setProperty('--sx','-999px'); orbs.style.setProperty('--sy','-999px'); }
+        /* on phones a skill closing above would pull this one off screen */
+        if(window.matchMedia('(max-width:860px)').matches) window.scrollBy({top: b.getBoundingClientRect().top - y, behavior: 'instant'});
       });
-    });
-    // light orbs follow the cursor too
-    document.querySelectorAll('.has-orbs').forEach(function(sec){
-      var orbs = sec.querySelector('.orbs'); if(!orbs) return;
-      sec.addEventListener('pointermove', function(e){
-        var r = sec.getBoundingClientRect();
-        orbs.style.setProperty('--sx', (e.clientX - r.left) + 'px'); orbs.style.setProperty('--sy', (e.clientY - r.top) + 'px');
-      });
-      sec.addEventListener('pointerleave', function(){ orbs.style.setProperty('--sx','-999px'); orbs.style.setProperty('--sy','-999px'); });
     });
   }
 
-  /* ---------- COUNT-UP NUMBERS ---------- */
-  if('IntersectionObserver' in window && !RM){
-    var nums = document.querySelectorAll('.hero-stats .v, .metric-card .big em, .feature-stats b');
-    var cio = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if(!e.isIntersecting) return;
-        cio.unobserve(e.target);
-        var el = e.target, txt = el.textContent.trim();
-        var m = txt.match(/^([^0-9]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
-        if(!m) return;
-        var pre = m[1], raw = m[2], suf = m[3];
-        var dec = (raw.split('.')[1] || '').length, comma = raw.indexOf(',') > -1;
-        var target = parseFloat(raw.replace(/,/g,'')), t0 = null, dur = 1400;
-        function fmt(v){
-          var s = v.toFixed(dec);
-          if(comma){ var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); s = p.join('.'); }
-          return pre + s + suf;
-        }
-        el.style.fontVariantNumeric = 'tabular-nums';
-        function step(t){
-          if(t0 === null) t0 = t;
-          var k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-          el.textContent = fmt(target * ease);
-          if(k < 1) requestAnimationFrame(step); else el.textContent = txt;
-        }
-        requestAnimationFrame(step);
-      });
-    }, {threshold:.6});
-    nums.forEach(function(n){ cio.observe(n); });
-  }
+  /* ---------- CAREER CHART (keeps the current job's bar up to date) ---------- */
+  document.querySelectorAll('.career').forEach(function(el){
+    var a = ym('2023-03'), t = Math.max(1, ym('now') - a + 1), cur = el.querySelector('.job.now');
+    el.style.setProperty('--t', t);
+    if(cur) cur.style.setProperty('--n', t - (ym('2026-03') - a));
+  });
 
   /* ---------- ASK AI ---------- */
   window.openAIBrief = function(){
-      var p = "You are a recruiter's assistant. Give a sharp candidate brief on Manmathnath Mahanta, a Business Analyst / Product Owner (" + exp + " years, Kolkata, India) targeting MNC and product roles.\n\nFacts:\n- Bridges business and engineering: requirement gathering, customer discovery, PRD/BRD/FRD/SRS, user stories, UML, process mapping, UAT, Agile/Scrum, Product Owner.\n- Currently sole BA across multiple concurrent product builds at Tech Exactly, working directly with clients across multiple industries.\n- Uses AI-assisted tools to accelerate documentation, validation and productivity.\n- Client products: an AI mental-health support app (healthcare, crisis-safety design), a passive, privacy-first public-safety app, a multi-tenant industrial waste-management SaaS platform, an event communication app for a motorsport events group, with role-based access.\n- Self-initiated product concept: Conversation-to-Commerce, an AI that detects food-ordering intent in a social comment and completes the order in a private DM, with a product case study and a clickable prototype.\n- Flagship at Sai Paramount: a BBPS-integrated bill payment app with 24 bill payment categories (electricity, mobile, DTH, FASTag, LPG, insurance, loan repayments, rent) with full RBI/BBPS compliance, plus a RuPay prepaid card he took through to go-live (KYC, card issuance, loading money, limits, block/unblock). Also defined a real-time credit-card rent payment feature over IMPS.\n- At Tech Exactly: specified the AI mental-health app's four-tier subscription model (Guest, Free, Basic, Premium) with RevenueCat billing.\n- Analysis: wrote 34 user stories across 10 modules for a banking loan origination lifecycle; a 26.54% churn rate and identified retention drivers (analytics project).\n- Analytics: SQL (joins, CTEs, window functions), Power BI, Advanced Excel, KPI design.\n- Payments & compliance: RuPay prepaid card, BBPS, IMPS, RBI/BBPS compliance, API validation, payment gateway requirements.\n- Tools: JIRA, Confluence, Figma, MS Office Suite, Google Workspace.\n- Education: MBA - Business Analysis, Lovely Professional University (Online), Mar 2026-Present; B.Sc., North Odisha University, 2022.\n- Certifications: Business Analysis (Microsoft), Data Analytics Professional Certificate (Google), Power BI Data Analytics 2.0 (CodeBasics), SQL Beginner to Advanced (CodeBasics), Agile Requirements (LinkedIn Learning), Excel Beginner to Advanced (CodeBasics).\n- Experience: Tech Exactly (Mar 2026-Present), Sai Paramount IT (Jul 2024-Mar 2026), GEEMSCO (Mar 2023-Jul 2024).\n\nWrite: Why he stands out (3-4 bullets), What he brings (3-4 bullets), Proof of work (4-5 bullets), Bottom line (1 sentence). Every bullet has a specific fact. Under 200 words.";
+      var p = "You are a recruiter's assistant. Give a sharp candidate brief on Manmathnath Mahanta, a Business Analyst / Product Owner (" + exp + " years, Kolkata, India) targeting MNC and product roles.\n\nFacts:\n- Bridges business and engineering: requirement gathering, customer discovery, PRD/BRD/FRD/SRS, user stories, UML, process mapping, UAT, Agile/Scrum, Product Owner.\n- Currently sole BA across multiple concurrent product builds at Tech Exactly, working directly with clients across multiple industries.\n- Uses AI-assisted tools to accelerate documentation, validation and productivity.\n- Client products: an AI mental-health support app (healthcare, crisis-safety design), a passive, privacy-first public-safety app, a multi-tenant industrial waste-management SaaS platform, an event communication app for a motorsport events group, with role-based access.\n- Self-initiated product concept: Conversation-to-Commerce, an AI that detects food-ordering intent in a social comment and completes the order in a private DM, with a product case study and a clickable prototype.\n- Flagship at Sai Paramount IT Solutions: a BBPS-integrated bill payment app with 24 bill payment categories (electricity, mobile, DTH, FASTag, LPG, insurance, loan repayments, rent) with full RBI/BBPS compliance, plus a RuPay prepaid card he took through to go-live (KYC, card issuance, loading money, limits, block/unblock). Also defined a real-time credit-card rent payment feature over IMPS.\n- At Tech Exactly: specified the AI mental-health app's four-tier subscription model (Guest, Free, Basic, Premium) with RevenueCat billing.\n- Analysis: wrote 34 user stories across 10 modules for a banking loan origination lifecycle; a 26.54% churn rate and identified retention drivers (analytics project).\n- Analytics: SQL (joins, CTEs, window functions), Power BI, Advanced Excel, KPI design.\n- Payments & compliance: RuPay prepaid card, BBPS, IMPS, RBI/BBPS compliance, API validation, payment gateway requirements.\n- Tools: JIRA, Confluence, Figma, MS Office Suite, Google Workspace.\n- Education: MBA - Business Analysis, Lovely Professional University (Online), Mar 2026-Present; B.Sc., North Odisha University, 2022.\n- Certifications: Business Analysis (Microsoft), Data Analytics Professional Certificate (Google), Power BI Data Analytics 2.0 (CodeBasics), SQL Beginner to Advanced (CodeBasics), Agile Requirements (LinkedIn Learning), Excel Beginner to Advanced (CodeBasics).\n- Experience: Tech Exactly (Mar 2026-Present), Sai Paramount IT Solutions (Jul 2024-Mar 2026), GEEMSCO (Mar 2023-Jul 2024).\n\nWrite: Why he stands out (3-4 bullets), What he brings (3-4 bullets), Proof of work (4-5 bullets), Bottom line (1 sentence). Every bullet has a specific fact. Under 200 words.";
       window.open('https://chatgpt.com/?q=' + encodeURIComponent(p), '_blank', 'noopener');
   };
   // "Ask AI" buttons open the on-page assistant when it exists, otherwise go straight to ChatGPT

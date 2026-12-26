@@ -43,7 +43,7 @@
 
   var A = {
     summary: { q: '30-second summary', a: function(){ return '<p>Manmathnath is a <b>Business Analyst / Product Owner</b> with <b>' + years() + ' years</b> of experience in FinTech and digital payments, including a live RuPay prepaid card and an RBI/BBPS-compliant bill payment app.</p><p>Right now he is the sole BA across multiple concurrent product builds at Tech Exactly, owning each from discovery and PRD/BRD/FRD/SRS through to UAT sign-off.</p>'; } },
-    results: { q: 'Key results', a: function(){ return '<ul><li>Owned the business analysis for the <b>RuPay prepaid card</b>, from KYC and card issuance to limits and block/unblock, through to <b>go-live</b>.</li><li>Led BA delivery on a BBPS-integrated bill payment app, with full <b>RBI and BBPS compliance</b>.</li><li>Specified the <b>four-tier subscription model</b> for the AI mental-health app, with RevenueCat billing across Apple and Google.</li><li><b>13 projects</b> in this portfolio across 5 industries.</li></ul>' + '<div class="mb-acts">' + btn('work.html', 'grid', 'See the projects') + '</div>'; } },
+    results: { q: 'Key results', a: function(){ return '<ul><li>Owned the business analysis for the <b>RuPay prepaid card</b>, from KYC and card issuance to limits and block/unblock, through to <b>go-live</b>.</li><li>Led BA delivery on a BBPS-integrated bill payment app, with full <b>RBI and BBPS compliance</b>.</li><li>Specified the <b>four-tier subscription model</b> for the AI mental-health app, with RevenueCat billing across Apple and Google.</li><li><b>15 projects</b> in this portfolio across 5 industries.</li></ul>' + '<div class="mb-acts">' + btn('work.html', 'grid', 'See the projects') + '</div>'; } },
     experience: { q: 'Experience', a: function(){ return '<ul><li><b>Tech Exactly</b>, Business Analyst · Mar 2026 to present</li><li><b>Sai Paramount IT Solutions</b>, Business Analyst · Jul 2024 to Mar 2026</li><li><b>GEEMSCO Consultancy Services</b>, Business Analyst · Mar 2023 to Jul 2024</li></ul>' + '<div class="mb-acts">' + btn('experience.html', 'briefcase', 'Full experience') + '</div>'; } },
     skills: { q: 'Skills & tools', a: function(){ return '<p><b>Core:</b> requirement gathering, customer discovery, PRD / BRD / FRD / SRS, user stories with acceptance criteria, Agile/Scrum and backlog ownership, UAT, process mapping and UML.</p><p><b>Payments:</b> RuPay prepaid card, KYC and card issuance flows, BBPS, IMPS, RBI/BBPS compliance and API validation.</p><p><b>Data:</b> Power BI, SQL (joins, CTEs, window functions) and Excel.</p><p><b>Tools:</b> JIRA, Confluence, Figma, ClickUp, Notion, LucidChart, MS Office Suite, Google Workspace, Postman, Claude and Lovable.</p>'; } },
     education: { q: 'Education', a: function(){ return '<ul><li><b>MBA in Business Analysis</b>, Lovely Professional University (Online) · Mar 2026 to present</li><li><b>B.Sc.</b>, North Odisha University, Barbil · 2022</li></ul><p>Certified in Business Analysis (Microsoft), Data Analytics (Google), Power BI, SQL and Excel (CodeBasics) and Agile Requirements (LinkedIn Learning).</p>'; } },
@@ -161,9 +161,16 @@
   var quiet = get('localStorage', 'mbot-quiet') === '1';
   var seenKey = 'mbot-seen-' + PAGE;
   if(!quiet && !get('sessionStorage', seenKey)){
-    setTimeout(function(){
+    var greet = function(){
       if(panel.hidden){ say(LINES[PAGE]); set('sessionStorage', seenKey, '1'); }
-    }, PAGE === 'lost' ? 900 : 2600);
+    };
+    /* wait until the marked-up brief (home) or the skills board has been read */
+    var brief = document.querySelector('.brief, .trace-grid');
+    if(brief && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es, o){
+        if(es[0].boundingClientRect.bottom < 0){ o.disconnect(); setTimeout(greet, 600); }
+      }).observe(brief);
+    } else setTimeout(greet, PAGE === 'lost' ? 900 : 2600);
   }
 
   /* ---------- panel ---------- */
