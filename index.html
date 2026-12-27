@@ -30,7 +30,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -39,17 +39,18 @@
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="Manmathnath Mahanta, home"><img src="assets/img/M_logo.png" alt="" width="34" height="36"><span>Manmathnath Mahanta<small>Business Analyst</small></span></a>
     <nav class="nav" aria-label="Primary"><a href="work.html">Work</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="writing.html">Writing</a></nav>
-    <a class="btn btn--primary btn--sm" href="assets/Manmathnath Mahanta - Resume.pdf" download><i data-i="download"></i> <span><span class="hide-sm">Download </span>CV</span></a>
+    <a class="btn btn--ghost btn--sm" href="assets/Manmathnath Mahanta - Resume.pdf" download><i data-i="download"></i> <span><span class="hide-sm">Download </span>CV</span></a>
   </div>
 </header>
 <nav class="tabbar" aria-label="Primary mobile"><a href="index.html" aria-current="page"><i data-i="home"></i><span>Home</span></a><a href="work.html"><i data-i="grid"></i><span>Work</span></a><a href="experience.html"><i data-i="briefcase"></i><span>Experience</span></a><a href="skills.html"><i data-i="layers"></i><span>Skills</span></a><a href="writing.html"><i data-i="pen"></i><span>Writing</span></a></nav>
 <main id="main">
-<section class="hero dark glow" aria-labelledby="hero-h">
+<section class="hero" aria-labelledby="hero-h">
+  <canvas class="hero-dots" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-main">
         <span class="status"><span class="dot"></span> Open to BA / Product Owner roles · Kolkata, India</span>
-        <h1 id="hero-h">I turn ambiguous business needs into <span class="serif grad-text">shipped products.</span></h1>
+        <h1 id="hero-h">I turn ambiguous business needs into <span class="hl">shipped products.</span></h1>
         <p class="hero-sub">Hi, I'm <b>Manmathnath Mahanta</b>, a Business Analyst / Product Owner. I make sure teams build the right thing, and I prove the impact with data.</p>
         <div class="hero-cta">
           <a class="btn btn--primary" href="https://wa.me/917855948771" target="_blank" rel="noopener"><i data-i="whatsapp"></i> Hire me</a>
@@ -59,19 +60,7 @@
       </div>
       <div class="portrait"><img src="assets/img/profile.jpg" alt="Portrait of Manmathnath Mahanta" width="900" height="900" fetchpriority="high"></div>
     </div>
-    <div class="brief" data-view="specified">
-      <div class="brief-bar">
-        <h2>A typical brief, before and after analysis</h2>
-        <div class="brief-switch" role="group" aria-label="Show the brief"><button type="button" data-set="asked" aria-pressed="false">As asked</button><button type="button" data-set="specified" aria-pressed="true">As specified</button></div>
-      </div>
-      <p class="brief-text">We need an app where people can <span class="edit"><del>pay all their different bills</del><ins>pay in 24 categories, via BBPS</ins></span>. It should work <span class="edit"><del>really quickly, if possible</del><ins>in real time, over IMPS</ins></span> and be <span class="edit"><del>completely safe and secure</del><ins>RBI and BBPS compliant</ins></span>, with <span class="edit"><del>maybe some kind of card as well</del><ins>a RuPay prepaid card with KYC</ins></span>.</p>
-    </div>
-  </div>
-</section>
-
-<section class="ledger" aria-label="At a glance">
-  <div class="wrap">
-    <dl>
+    <dl class="ledger" aria-label="At a glance">
       <div><dt>years experience</dt><dd><span data-years>3+</span></dd></div>
       <div><dt>projects delivered</dt><dd>20+</dd></div>
       <div><dt>industries</dt><dd>5</dd></div>
@@ -80,140 +69,70 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="work-h">Products I've helped ship</h2><p>Client builds across five industries, each owned from discovery to sign-off.</p></div>
-      <a class="btn btn--line" href="work.html">See all 15 projects <i data-i="arrow-right"></i></a>
-    </div>
-    <a class="pj pj--lead" href="case-bill-payments.html" data-group="client">
-      <span class="pj-img"><img src="assets/covers/bbps.svg" alt="Eight kinds of bill, from electricity to rent, running into one card" width="800" height="500"></span>
-      <div>
-        <h3>Bill Payments &amp; RuPay Prepaid Card App</h3>
-        <span class="pj-meta">Fintech SaaS · BBPS, RuPay, KYC, IMPS, RBI compliance</span>
-        <p>Owned all business analysis for a BBPS-integrated bill payment app covering electricity, mobile, DTH, FASTag, LPG, insurance, loan repayments and rent, plus a RuPay prepaid card that went live.</p>
-        <div class="pj-facts"><span><b>Live</b>RuPay prepaid card</span><span><b>24</b>payment categories</span><span><b>RBI / BBPS</b>compliant flows</span></div>
-        <span class="link-arrow">Read the case study <i data-i="arrow-right"></i></span>
-      </div>
-    </a>
-    <div class="pj-grid home-work">
-      <a class="pj" href="case-ai-mental-health.html">
-        <span class="pj-img"><img src="assets/covers/mental-health.svg" alt="A building at night, its largest window lit with a two-way chat and every other window holding another part of the app" width="800" height="500" loading="lazy"></span>
-        <h3>Mental Health AI Support App</h3>
-        <span class="pj-meta">Healthcare SaaS · AI · iOS &amp; Android</span>
-        <p>AI-powered mental-health support app (iOS &amp; Android): 24/7 AI assistance in Arabic &amp; English within a clinician-approved safety boundary.</p>
-      </a>
-      <a class="pj" href="case-safety-app.html">
-        <span class="pj-img"><img src="assets/covers/safety-app.svg" alt="Footsteps by the water stop in a danger zone, a phone offers three answers, and three contacts are told" width="800" height="500" loading="lazy"></span>
-        <h3>Passive Mobile Safety App</h3>
-        <span class="pj-meta">Public Safety · Privacy-first</span>
-        <p>Passive, privacy-first safety app commissioned by a regional public-health task force; geofenced monitoring with automated SMS alerts and zero required user action.</p>
-      </a>
-      <a class="pj" href="case-waste-platform.html">
-        <span class="pj-img"><img src="assets/covers/waste-platform.svg" alt="A round of five bins: two serviced, one being scanned, two still scheduled, with a record under each" width="800" height="500" loading="lazy"></span>
-        <h3>Waste-Management SaaS Platform</h3>
-        <span class="pj-meta">Industrial SaaS · Multi-tenant SaaS</span>
-        <p>Multi-tenant waste-management SaaS digitising every bin service across industrial sites: GPS validation, QR scanning and photo-evidenced records replacing paper-based processes.</p>
-      </a>
-      <a class="pj" href="case-events-app.html">
-        <span class="pj-img"><img src="assets/covers/events-app.svg" alt="Five start lights over a race grid, one for each tab of the event page" width="800" height="500" loading="lazy"></span>
-        <h3>Event Communication App</h3>
-        <span class="pj-meta">Event SaaS · iOS &amp; Android</span>
-        <p>Event-communication app (iOS &amp; Android) replacing WhatsApp/email for a motorsport events group across racing, training and corporate driving events, with a full event-lifecycle admin panel.</p>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="process-h">
-  <div class="wrap">
-    <div class="sec-head"><div><h2 id="process-h">From problem to product, in six steps</h2><p>The same path on every project, so nothing gets lost between the business and the build.</p></div></div>
-    <ol class="flow">
-      <li><h3>Problem</h3><p>Start from the business reality (the friction, the cost, the thing that isn't working) before touching a solution.</p></li>
-      <li><h3>Discovery</h3><p>Interviews, workshops and stakeholder conversations to surface what people actually need, not just what they ask for.</p></li>
-      <li><h3>Analysis</h3><p>Structure the ambiguity (process maps, data, edge cases) until the shape of the problem is unmistakable.</p></li>
-      <li><h3>Requirements</h3><p>PRD / BRD / FRD / SRS, UML and user stories with acceptance criteria tight enough to leave no room for interpretation.</p></li>
-      <li><h3>System</h3><p>Align engineering, QA and stakeholders around one definition of done, and steward every sprint toward it.</p></li>
-      <li><h3>Product</h3><p>Through UAT to a clean release, then validate the outcome with data and prove the impact.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section section--white" id="about" aria-labelledby="about-h">
-  <div class="wrap about">
-    <div class="about-copy">
-      <h2 id="about-h">I make sure teams build <span class="serif grad-text">the right thing.</span></h2>
-      <p>I'm a Business Analyst / Product Owner with <b>3+ years of experience in FinTech and digital payments</b>, including end-to-end business analysis for a live RuPay prepaid card and an RBI/BBPS-compliant bill payment app. I've also delivered products in Healthcare AI, Industrial Ops, Public Safety and Event SaaS.</p>
-      <p>Right now I'm the <b>sole BA across multiple concurrent product builds</b> at Tech Exactly, working directly with clients across <b>multiple industries</b>, owning each from discovery and PRD/BRD/FRD/SRS through to UAT sign-off as Product Owner.</p>
-      <p>The results matter more than the documents.</p>
-      <p><b>Open to Business Analyst / Product Owner roles where I can own outcomes end to end, ideally with a team shipping products at scale.</b></p>
-    </div>
-    <dl class="traits">
-      <div><dt>Requirements with no loose ends</dt><dd>Discovery, interviews and workshops turned into PRD/BRD/FRD/SRS, UML and user stories with airtight acceptance criteria.</dd></div>
-      <div><dt>End-to-end delivery ownership</dt><dd>Product Owner across multiple live products, backlog, sprint ceremonies, UAT and client sign-off, all the way to a clean release.</dd></div>
-      <div><dt>Range across industries</dt><dd>Translating ambiguous briefs from clients in FinTech, Healthcare AI, Industrial Ops, Public Safety and Event SaaS into delivery-ready scope for cross-functional teams.</dd></div>
-      <div><dt>AI-accelerated delivery</dt><dd>Using AI-assisted tools to speed up documentation, validation and requirement analysis without cutting corners.</dd></div>
-      <div><dt>Proof in data</dt><dd>Power BI, SQL and Excel to validate decisions and show impact, not just opinions.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="xp-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="xp-h">Three employers, one throughline</h2><p>From supporting requirement docs to owning delivery end to end as Product Owner.</p></div>
-      <a class="btn btn--line" href="experience.html">Full experience <i data-i="arrow-right"></i></a>
-    </div>
-    <div class="career">
-      <div class="career-axis" aria-hidden="true"><span style="--s:0">2023</span><span style="--s:10">2024</span><span style="--s:22">2025</span><span style="--s:34">2026</span></div>
-      <article class="job now" style="--s:36;--n:9">
-        <div class="job-who"><img src="assets/logos/tech-exactly.png" alt="" width="48" height="48" class="full"><div><h3>Tech Exactly</h3><span>Business Analyst, Kolkata</span><span>Mar 2026 to Present</span></div></div>
-        <div class="job-track"><div class="job-bar" aria-hidden="true"></div><p>Own end-to-end delivery across multiple concurrent product projects, from requirement gathering through client UAT sign-off.</p></div>
-      </article>
-      <article class="job" style="--s:16;--n:20">
-        <div class="job-who"><img src="assets/logos/sai-paramount.png" alt="" width="48" height="48"><div><h3>Sai Paramount IT Solutions</h3><span>Business Analyst, Bhubaneswar</span><span>Jul 2024 to Mar 2026</span></div></div>
-        <div class="job-track"><div class="job-bar" aria-hidden="true"></div><p>Led BA delivery on a BBPS-integrated bill payment app, and its RuPay prepaid card, with full RBI and BBPS compliance.</p></div>
-      </article>
-      <article class="job" style="--s:0;--n:16">
-        <div class="job-who"><img src="assets/logos/geemsco.png" alt="" width="48" height="48"><div><h3>GEEMSCO Consultancy Services Pvt. Ltd.</h3><span>Business Analyst, Bhubaneswar</span><span>Mar 2023 to Jul 2024</span></div></div>
-        <div class="job-track"><div class="job-bar" aria-hidden="true"></div><p>Supported requirement gathering, functional documentation and stakeholder coordination across multiple IT initiatives.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section--white" aria-labelledby="writing-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><h2 id="writing-h">Notes from the work</h2><p>Short pieces on business analysis, payments and product delivery.</p></div>
-      <a class="btn btn--line" href="writing.html">All articles <i data-i="arrow-right"></i></a>
-    </div>
-    <ul class="posts">
-      <li><a href="blog-prompt-engineering.html"><span class="pj-img"><img src="assets/covers/blog-prompt.svg" alt="" width="800" height="500" loading="lazy"></span><div><h3>Prompt Engineering for Business Analysts: A Practical Guide</h3><p>A simple five-part structure for prompts, the main prompt types (zero-shot, few-shot, chaining, loops), good habits and what to watch out for.</p></div><small>5 min read</small></a></li>
-      <li><a href="blog-ai-automation.html"><span class="pj-img"><img src="assets/covers/blog-ai.svg" alt="" width="800" height="500" loading="lazy"></span><div><h3>Transforming Business Analysis with AI and Automation: My Approach and Skills</h3><p>How I use AI and automation across requirements, data analysis, process mapping, testing, decisions, collaboration and routine tasks.</p></div><small>4 min read</small></a></li>
-      <li><a href="blog-payment-fraud.html"><span class="pj-img"><img src="assets/covers/blog-fraud.svg" alt="" width="800" height="500" loading="lazy"></span><div><h3>Tackling Payment Fraud in the Digital Era: A Business Analyst's Perspective</h3><p>Key fraud types in digital payments, prevention strategies from MFA to tokenization, real-world practices and what my research showed.</p></div><small>2 min read</small></a></li>
+<section class="show" aria-labelledby="work-h">
+  <div class="wrap show-head"><h2 id="work-h">Products I've helped ship</h2><p>Client builds across five industries, each owned from discovery to sign-off.</p></div>
+  <div class="stage" role="group" aria-roledescription="carousel" aria-labelledby="work-h">
+    <ul class="cards">
+      <li class="show-card">
+        <a href="case-bill-payments.html"><img src="assets/covers/bbps.svg" alt="Eight kinds of bill, from electricity to rent, running into one card" width="800" height="500"></a>
+        <div class="cap"><h3>Bill Payments &amp; RuPay Prepaid Card App</h3><span class="pj-meta">Fintech SaaS · BBPS, RuPay, KYC, IMPS, RBI compliance</span><a class="link-arrow" href="case-bill-payments.html">Read the case study <i data-i="arrow-right"></i></a></div>
+      </li>
+      <li class="show-card">
+        <a href="case-ai-mental-health.html"><img src="assets/covers/mental-health.svg" alt="A building at night, its largest window lit with a two-way chat and every other window holding another part of the app" width="800" height="500"></a>
+        <div class="cap"><h3>Mental Health AI Support App</h3><span class="pj-meta">Healthcare SaaS · AI · iOS &amp; Android</span><a class="link-arrow" href="case-ai-mental-health.html">Read the case study <i data-i="arrow-right"></i></a></div>
+      </li>
+      <li class="show-card">
+        <a href="case-safety-app.html"><img src="assets/covers/safety-app.svg" alt="Footsteps by the water stop in a danger zone, a phone offers three answers, and three contacts are told" width="800" height="500"></a>
+        <div class="cap"><h3>Passive Mobile Safety App</h3><span class="pj-meta">Public Safety · Privacy-first</span><a class="link-arrow" href="case-safety-app.html">Read the case study <i data-i="arrow-right"></i></a></div>
+      </li>
+      <li class="show-card">
+        <a href="case-waste-platform.html"><img src="assets/covers/waste-platform.svg" alt="A round of five bins: two serviced, one being scanned, two still scheduled, with a record under each" width="800" height="500"></a>
+        <div class="cap"><h3>Waste-Management SaaS Platform</h3><span class="pj-meta">Industrial SaaS · Multi-tenant · Multi-region</span><a class="link-arrow" href="case-waste-platform.html">Read the case study <i data-i="arrow-right"></i></a></div>
+      </li>
+      <li class="show-card">
+        <a href="case-events-app.html"><img src="assets/covers/events-app.svg" alt="Five start lights over a race grid, one for each tab of the event page" width="800" height="500"></a>
+        <div class="cap"><h3>Event Communication App</h3><span class="pj-meta">Event SaaS · iOS &amp; Android</span><a class="link-arrow" href="case-events-app.html">Read the case study <i data-i="arrow-right"></i></a></div>
+      </li>
+      <li class="show-card">
+        <a href="case-clinical-platform.html"><img src="assets/covers/clinical-platform.svg" alt="A heartbeat line, a lab report and dictation go into a workspace and become one structured answer" width="800" height="500"></a>
+        <div class="cap"><h3>Clinical Intelligence Platform for Physicians</h3><span class="pj-meta">Healthcare · Healthcare AI · Web platform</span><a class="link-arrow" href="case-clinical-platform.html">Read the case study <i data-i="arrow-right"></i></a></div>
+      </li>
     </ul>
+  </div>
+  <p class="show-all"><a class="link-arrow" href="work.html">See all 15 projects <i data-i="arrow-right"></i></a></p>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="about-grid">
+      <h2 id="about-h">I make sure teams build the right thing.</h2>
+      <div>
+        <p class="big">I'm a Business Analyst / Product Owner with <b>3+ years of experience in FinTech and digital payments</b>, including end-to-end business analysis for a live RuPay prepaid card and an RBI/BBPS-compliant bill payment app.</p>
+        <details class="fold"><summary>Read more</summary>
+          <p>I've also delivered products in Healthcare AI, Industrial Ops, Public Safety and Event SaaS.</p>
+          <p>Right now I'm the <b>sole BA across multiple concurrent product builds</b> at Tech Exactly, working directly with clients across <b>multiple industries</b>, owning each from discovery and PRD/BRD/FRD/SRS through to UAT sign-off as Product Owner.</p>
+          <p>The results matter more than the documents.</p>
+        </details>
+      </div>
+    </div>
+    <ol class="steps3" aria-label="Employers">
+      <li><a href="experience.html"><img src="assets/logos/geemsco.png" alt="" width="64" height="64" loading="lazy"><b>GEEMSCO Consultancy Services Pvt. Ltd.</b><span>Mar 2023 to Jul 2024</span></a></li>
+      <li><a href="experience.html"><img src="assets/logos/sai-paramount.png" alt="" width="64" height="64" loading="lazy"><b>Sai Paramount IT Solutions</b><span>Jul 2024 to Mar 2026</span></a></li>
+      <li><a href="experience.html"><img class="full" src="assets/logos/tech-exactly.png" alt="" width="64" height="64" loading="lazy"><b>Tech Exactly</b><span>Mar 2026 to Present</span></a></li>
+    </ol>
   </div>
 </section>
 </main>
 <section class="section section--tight" aria-labelledby="cta-h">
   <div class="wrap">
-    <div class="cta dark glow">
+    <div class="cta">
       <div>
-        
-        <h2 id="cta-h" style="margin-top:14px">Need someone to make sure your team builds <span class="serif grad-text">the right thing?</span></h2>
+        <h2 id="cta-h">Need someone to make sure your team builds the right thing?</h2>
         <p>Open to Business Analyst / Product Owner roles where I can own outcomes end to end, ideally with a team shipping products at scale.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn--primary" href="https://wa.me/917855948771" target="_blank" rel="noopener"><i data-i="whatsapp"></i> Hire me on WhatsApp</a>
         <a class="btn btn--ghost" href="assets/Manmathnath Mahanta - Resume.pdf" download><i data-i="download"></i> Download CV</a>
-        <button class="btn btn--ghost" type="button" data-askai><i data-i="sparkles"></i> Ask AI about me</button>
-        <div class="cta-links">
-          <a class="icon-btn" href="https://www.linkedin.com/in/connect-manmath" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-i="linkedin"></i></a>
-          <a class="icon-btn" href="mailto:manmath.contact@gmail.com" aria-label="Email"><i data-i="mail"></i></a>
-          <a class="icon-btn" href="tel:+917855948771" aria-label="Phone"><i data-i="phone"></i></a>
-          <a class="icon-btn" href="https://github.com/Manmath235" target="_blank" rel="noopener" aria-label="GitHub"><i data-i="github"></i></a>
-        </div>
       </div>
     </div>
   </div>
@@ -247,6 +166,7 @@
   </div>
 </footer>
 <script src="site.js"></script>
+<script src="home.js"></script>
 <script src="mbot.js"></script>
 <script>
 /* Old one-page links (index.html#work etc.) now point to their own pages */

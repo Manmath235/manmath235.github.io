@@ -20,6 +20,9 @@
     'check':'<path d="M20 6 9 17l-5-5"/>',
     'check-circle':'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
     'file':'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+    'lifebuoy':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="m5.7 5.7 3.7 3.7M14.6 14.6l3.7 3.7M18.3 5.7l-3.7 3.7M9.4 14.6l-3.7 3.7"/>',
+    'wifi-off':'<path d="M3 3l18 18M5 12.6a10 10 0 0 1 5-2.6M19 12.6a10 10 0 0 0-3.2-2.1M1.8 9a15 15 0 0 1 4.6-2.9M22.2 9A15 15 0 0 0 11 5.1M8.5 16.1a5 5 0 0 1 7 0M12 20h.01"/>',
+    'user':'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     'users':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.6a6.5 6.5 0 0 1 3.5 5.4"/>',
     'target':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
     'chart':'<path d="M3 3v18h18"/><path d="M7.5 16v-3M12 16V9M16.5 16v-5M21 6l-4.5 3"/>',
@@ -50,6 +53,7 @@
     'clipboard':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
     'trend':'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
     'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    'pause':'<path d="M8.5 5.5v13M15.5 5.5v13"/>',
     'play':'<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>'
   };
   var GH = '<svg class="ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>';
@@ -135,8 +139,34 @@
   window.buildSeals = buildSeals;
   buildSeals();
 
-  /* ---------- MARKED-UP BRIEF ----------
-     The page ships with the marks visible. On arrival they are drawn in once; the buttons switch between the two versions. */
+  /* ---------- SCENES ----------
+     Every scene ships in its final state. It is rewound before it is seen and plays once. */
+  var watch = !RM && 'IntersectionObserver' in window;
+  function whenSeen(el, share, fn){
+    new IntersectionObserver(function(es, o){ if(es[0].isIntersecting){ o.disconnect(); fn(); } }, {threshold:share}).observe(el);
+  }
+  if(watch) document.querySelectorAll('.scene').forEach(function(s){
+    s.classList.add('wait');
+    whenSeen(s, .4, function(){ setTimeout(function(){ s.classList.remove('wait'); }, 150); });
+  });
+
+  /* the 34 stories are dealt from one pile into their sprints */
+  var board = document.querySelector('.sprints');
+  if(board && watch && board.animate){
+    var stories = [].slice.call(board.querySelectorAll('.us'));
+    stories.forEach(function(s){ s.style.opacity = 0; });
+    whenSeen(board, .4, function(){
+      var b = board.getBoundingClientRect();
+      stories.forEach(function(s, i){
+        var r = s.getBoundingClientRect(), dx = b.left + b.width/2 - r.left - r.width/2, dy = b.bottom - r.top - r.height/2;
+        s.style.opacity = '';
+        s.animate([{transform:'translate(' + dx + 'px,' + dy + 'px) rotate(' + ((i*37)%30 - 15) + 'deg)', opacity:0}, {opacity:1, offset:.25}, {transform:'none', opacity:1}],
+          {duration:620, delay:i*42, easing:'cubic-bezier(.2,.7,.2,1)', fill:'backwards'});
+      });
+    });
+  }
+
+  /* the brief: the marks are drawn in once; the buttons switch between the two versions */
   var brief = document.querySelector('.brief');
   if(brief){
     var views = brief.querySelectorAll('[data-set]');
@@ -147,38 +177,40 @@
     };
     var touched = false;
     views.forEach(function(b){ b.addEventListener('click', function(){ touched = true; show(b.getAttribute('data-set'), b.getAttribute('data-set') === 'specified' && !RM); }); });
-    if(!RM && 'IntersectionObserver' in window){
+    if(watch){
       show('asked');
-      new IntersectionObserver(function(es, o){
-        if(!es[0].isIntersecting) return;
-        o.disconnect(); setTimeout(function(){ if(!touched) show('specified', true); }, 700);
-      }, {threshold:.35}).observe(brief.querySelector('.brief-text'));
+      whenSeen(brief.querySelector('.brief-text'), .5, function(){ setTimeout(function(){ if(!touched) show('specified', true); }, 900); });
     }
   }
 
-  /* ---------- SKILLS BOARD ----------
-     Each skill lists its projects as links. Opening a skill lights the same projects on the board and brings them to the front. */
-  var trace = document.querySelector('.trace');
-  if(trace){
-    var sks = trace.querySelectorAll('.sk'), tiles = trace.querySelectorAll('.board a'), board = trace.querySelector('.board');
-    sks.forEach(function(s){
-      var b = s.querySelector('button');
-      b.addEventListener('click', function(){
-        var y = b.getBoundingClientRect().top;
-        sks.forEach(function(o){ o.classList.toggle('open', o === s); o.querySelector('button').setAttribute('aria-expanded', o === s ? 'true' : 'false'); });
-        var refs = [].map.call(s.querySelectorAll('.sk-in a'), function(a){ return a.getAttribute('href'); });
-        var was = [].map.call(tiles, function(t){ return t.getBoundingClientRect(); });
-        tiles.forEach(function(t){ t.classList.toggle('on', refs.indexOf(t.getAttribute('href')) > -1); });
-        [true, false].forEach(function(on){ tiles.forEach(function(t){ if(t.classList.contains('on') === on) board.appendChild(t.parentNode); }); });
-        if(!RM && was[0].width) tiles.forEach(function(t, i){
-          var r = t.getBoundingClientRect(), dx = was[i].left - r.left, dy = was[i].top - r.top;
-          if(dx || dy) t.animate([{transform: 'translate(' + dx + 'px,' + dy + 'px)'}, {transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.2,.7,.2,1)'});
-        });
-        /* on phones a skill closing above would pull this one off screen */
-        if(window.matchMedia('(max-width:860px)').matches) window.scrollBy({top: b.getBoundingClientRect().top - y, behavior: 'instant'});
-      });
-    });
+  /* ---------- DETAIL PAGES ----------
+     Requirements are <details> that share one name, so only one is open. On wide screens one always stays open. */
+  var picker = document.querySelector('.picker');
+  if(picker) picker.addEventListener('click', function(e){
+    var s = e.target.closest('summary');
+    if(s && s.parentNode.open && window.matchMedia('(min-width:861px)').matches) e.preventDefault();
+  });
+  var chapLinks = document.querySelectorAll('.chaps nav a');
+  if(chapLinks.length){
+    var chaps = [].slice.call(document.querySelectorAll('.chap'));
+    var mark = function(){
+      var line = window.innerHeight * .4, cur = 0;
+      chaps.forEach(function(c, i){ if(c.getBoundingClientRect().top < line) cur = i; });
+      if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = chaps.length - 1;
+      chapLinks.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
+    };
+    window.addEventListener('scroll', mark, {passive:true}); mark();
   }
+
+  /* ---------- SKILL INDEX: a link opens its skill ---------- */
+  function openSkill(){
+    var h = location.hash.slice(1), el = h && document.getElementById(h);
+    if(el && el.tagName === 'DETAILS'){ el.open = true; el.scrollIntoView({block:'start'}); }
+  }
+  window.addEventListener('hashchange', openSkill); openSkill();
+  document.querySelectorAll('.sk-index a').forEach(function(a){
+    a.addEventListener('click', function(){ if(a.getAttribute('href') === location.hash) setTimeout(openSkill, 0); });
+  });
 
   /* ---------- CAREER CHART (keeps the current job's bar up to date) ---------- */
   document.querySelectorAll('.career').forEach(function(el){

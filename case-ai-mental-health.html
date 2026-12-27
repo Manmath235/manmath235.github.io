@@ -30,7 +30,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -39,44 +39,87 @@
   <div class="wrap hdr-in">
     <a class="brand" href="index.html" aria-label="Manmathnath Mahanta, home"><img src="assets/img/M_logo.png" alt="" width="34" height="36"><span>Manmathnath Mahanta<small>Business Analyst</small></span></a>
     <nav class="nav" aria-label="Primary"><a href="work.html" aria-current="page">Work</a><a href="experience.html">Experience</a><a href="skills.html">Skills</a><a href="writing.html">Writing</a></nav>
-    <a class="btn btn--primary btn--sm" href="assets/Manmathnath Mahanta - Resume.pdf" download><i data-i="download"></i> <span><span class="hide-sm">Download </span>CV</span></a>
+    <a class="btn btn--ghost btn--sm" href="assets/Manmathnath Mahanta - Resume.pdf" download><i data-i="download"></i> <span><span class="hide-sm">Download </span>CV</span></a>
   </div>
 </header>
 <nav class="tabbar" aria-label="Primary mobile"><a href="index.html"><i data-i="home"></i><span>Home</span></a><a href="work.html" aria-current="page"><i data-i="grid"></i><span>Work</span></a><a href="experience.html"><i data-i="briefcase"></i><span>Experience</span></a><a href="skills.html"><i data-i="layers"></i><span>Skills</span></a><a href="writing.html"><i data-i="pen"></i><span>Writing</span></a></nav>
-<main id="main"><section class="section case-page"><div class="wrap case-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span>AI-Powered Mental Health Support App</span></nav>
-  <div class="sheet-in">
-    
-    <span class="eyebrow">Healthcare SaaS · Case study</span>
+<main id="main"><section class="cs-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span>AI-Powered Mental Health Support App</span></nav>
+  <div class="cs-head">
+    <div><span class="eyebrow">Healthcare SaaS · Case study</span>
     <h1>AI-Powered Mental Health Support App</h1>
-    <p class="lede">Elicited and documented requirements for a clinician-controlled AI support app (iOS &amp; Android) delivering 24/7 assistance in Arabic and English, entirely within a doctor-approved knowledge base for clinical safety.</p>
-    <div class="case-banner"><img src="assets/covers/mental-health.svg" alt="A building at night, its largest window lit with a two-way chat and every other window holding another part of the app" width="800" height="450"></div>
-    <dl class="facts-grid"><div><dt>Employer</dt><dd>Tech Exactly</dd></div><div><dt>Domain</dt><dd>Healthcare SaaS</dd></div><div><dt>Platform</dt><dd>iOS &amp; Android</dd></div><div><dt>Role</dt><dd>BA / Product Owner</dd></div></dl>
-    <div class="story"><div class="story-row"><h4><i data-i="alert"></i> Business problem</h4><p>Users needed accessible, always-available mental health support that remained clinically safe and bounded by doctor-approved guidance.</p></div><div class="story-row"><h4><i data-i="box"></i> Solution</h4><p>Elicited and documented requirements for a clinician-controlled AI support app (iOS &amp; Android) delivering 24/7 assistance in Arabic and English within a doctor-approved knowledge base.</p></div><div class="story-row"><h4><i data-i="users"></i> My role</h4><p>Defined crisis-detection and safety-protocol requirements, and specified the subscription and monetisation model.</p></div><div class="story-row"><h4><i data-i="compass"></i> Discovery</h4><p>Worked with clinical stakeholders to define a permanently visible Kill Switch and automated crisis-keyword detection in Arabic and English, triggering instant emergency redirection.</p></div><div class="story-row"><h4><i data-i="trend"></i> Business value</h4><p>Balanced clinical safety with monetisation via a four-tier subscription model spanning AI voice calls, mood tracking, journaling, assessments and direct doctor VoIP calling.</p></div><div class="story-row"><h4><i data-i="globe"></i> Scale</h4><p>iOS &amp; Android, bilingual (Arabic/English), four subscription tiers (Guest, Free, Basic, Premium).</p></div><div class="story-row"><h4><i data-i="alert"></i> Challenges</h4><p>Many people delay asking for mental health support, or never do, because of stigma, cost or not knowing where to start. Help existed only during clinic hours, most apps treated Arabic as an afterthought, and a chatbot alone is no safety net for someone in distress. Doctors also needed to speak to patients without exposing their personal phone numbers, and users, doctors, subscriptions and reports were managed in separate places.</p></div><div class="story-row"><h4><i data-i="compass"></i> Approach</h4><p>Requirements discovery turned the client’s idea into a detailed product requirements document and delivery plan. I specified crisis handling, privacy and data-separation requirements first, then bilingual English and Arabic behaviour (including right-to-left) for every flow. As delivery progressed, new ideas from the client were captured as clear, scoped change requests rather than informal asks.</p></div><div class="story-row"><h4><i data-i="box"></i> Requirements defined</h4><dl class="reqs"><div><dt>Guest access and sign-up</dt><dd>People can try the app as a guest, then sign up with an SMS code and keep their progress.</dd></div><div><dt>Languages</dt><dd>English and Arabic in every flow, including right-to-left layouts, AI replies and voice.</dd></div><div><dt>AI chat and voice</dt><dd>Real-time text and voice conversations, a chat history, and an incognito mode that clears the session.</dd></div><div><dt>Crisis support</dt><dd>Help is one tap away on every screen. Signs of crisis redirect the person to emergency resources, with an on-device check that works offline.</dd></div><div><dt>Doctor calls and booking</dt><dd>Private calls that never show the doctor’s number, and a direct way to book a session with the clinic.</dd></div><div><dt>Reminders</dt><dd>Suggested by the AI or added by hand, with a push notification before each one.</dd></div><div><dt>Wellness tools</dt><dd>Mood tracking, a period tracker, assessments, breathing exercises and journaling.</dd></div><div><dt>Subscriptions</dt><dd>Four tiers through the app stores, with upgrades, plan changes and extra message packs.</dd></div><div><dt>WhatsApp assistant</dt><dd>A bilingual bot that answers people who message the doctor on WhatsApp, with the same crisis step.</dd></div><div><dt>Admin panel</dt><dd>Clinic setup, users and doctors, availability, reports, signup analytics, payment records, data export and audit logs.</dd></div></dl></div><div class="story-row"><h4><i data-i="cpu"></i> Safety &amp; privacy</h4><p>Defined privacy-by-design requirements: health, identity and general data kept in separate services so no single service can read everything, encryption of data at rest and in transit, and an append-only audit log covering admin actions, payments and safety events.</p></div><div class="story-row"><h4><i data-i="trend"></i> Outcome</h4><p>The app is live and support no longer stops when the clinic closes: people can talk through how they feel by text or voice at any hour, in the language they prefer, with an offline crisis check and a private call to a real doctor as a safety net. Staff run users, doctors, availability, subscriptions and reports from one panel.</p></div></div>
-    <h3 class="sub">Deliverables</h3>
-    <div class="tags"><span class="tag">BRD / FRD / SRS</span><span class="tag">User Stories</span><span class="tag">UML</span></div>
-    <h3 class="sub">Focus areas</h3>
-    <div class="tags"><span class="tag">Arabic + English</span><span class="tag">Crisis safety</span><span class="tag">Privacy by design</span><span class="tag">RevenueCat</span></div>
+    <p class="lede">Elicited and documented requirements for a clinician-controlled AI support app (iOS &amp; Android) delivering 24/7 assistance in Arabic and English, entirely within a doctor-approved knowledge base for clinical safety.</p></div>
+    <img src="assets/covers/mental-health.svg" alt="A building at night, its largest window lit with a two-way chat and every other window holding another part of the app" width="800" height="450">
   </div>
-<p class="case-back"><a class="btn btn--line btn--sm" href="work.html"><i data-i="arrow-left"></i> All projects</a></p></div></section></main>
+  <dl class="cs-facts"><div><dt>Employer</dt><dd>Tech Exactly</dd></div><div><dt>Domain</dt><dd>Healthcare SaaS</dd></div><div><dt>Platform</dt><dd>iOS &amp; Android</dd></div><div><dt>Role</dt><dd>BA / Product Owner</dd></div><div class="wide"><dt>Deliverables</dt><dd><span>BRD / FRD / SRS</span><span>User Stories</span><span>UML</span></dd></div><div class="wide"><dt>Focus areas</dt><dd><span>Arabic + English</span><span>Crisis safety</span><span>Privacy by design</span><span>RevenueCat</span></dd></div></dl>
+</div></section>
+
+<section class="wrap turn" aria-label="Business problem and outcome">
+  <div class="turn-a"><h2>Business problem</h2><p>Users needed accessible, <b>always-available mental health support</b> that remained <b>clinically safe</b> and bounded by doctor-approved guidance.</p></div>
+  <div class="turn-b"><h2>Outcome</h2><p><b>The app is live</b> and support no longer stops when the clinic closes: people can talk through how they feel by text or voice <b>at any hour</b>, in the language they prefer, with an offline crisis check and <b>a private call to a real doctor</b> as a safety net. Staff run users, doctors, availability, subscriptions and reports from one panel.</p></div>
+</section>
+
+<section class="moment" aria-labelledby="moment-h"><div class="wrap">
+  <h2 id="moment-h">Help is one tap away on every screen.</h2>
+  <div class="scene scene--crisis" role="img" aria-label="A chat in English and Arabic with a Kill Switch always visible. A crisis word in one message opens emergency resources and a private call to a doctor.">
+    <div class="phone" aria-hidden="true">
+      <div class="ph-top"><span>English</span><span lang="ar">العربية</span><b>Kill Switch</b></div>
+      <div class="ph-chat">
+        <p class="say"><u style="width:92%"></u><u style="width:64%"></u></p>
+        <p class="say me"><u style="width:78%"></u></p>
+        <p class="say"><u style="width:88%"></u><u style="width:96%"></u><u style="width:40%"></u></p>
+        <p class="say me alarm"><u style="width:34%"></u><u class="hot"></u><u style="width:22%"></u></p>
+      </div>
+      <div class="ph-foot"><i data-i="wifi-off"></i> On-device check that works offline</div>
+    </div>
+    <div class="wire" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 74.5C46 74.5 48 34 100 34"/><path d="M0 74.5C46 74.5 52 66 100 66"/></svg></div>
+    <div class="help" aria-hidden="true">
+      <div><i data-i="lifebuoy"></i><b>Emergency resources</b></div>
+      <div><i data-i="phone"></i><span><b>Private call</b><small>Doctor’s number <em>••••• •••••</em></small></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section section--white" aria-labelledby="req-h"><div class="wrap">
+  <h2 id="req-h">Requirements defined</h2>
+  <div class="picker" style="--n:10">
+      <details class="pick" name="req" open><summary>Guest access and sign-up</summary><div class="pick-body"><p>People can try the app as a guest, then sign up with an SMS code and keep their progress.</p></div></details>
+      <details class="pick" name="req"><summary>Languages</summary><div class="pick-body"><p>English and Arabic in every flow, including right-to-left layouts, AI replies and voice.</p></div></details>
+      <details class="pick" name="req"><summary>AI chat and voice</summary><div class="pick-body"><p>Real-time text and voice conversations, a chat history, and an incognito mode that clears the session.</p></div></details>
+      <details class="pick" name="req"><summary>Crisis support</summary><div class="pick-body"><p>Help is one tap away on every screen. Signs of crisis redirect the person to emergency resources, with an on-device check that works offline.</p></div></details>
+      <details class="pick" name="req"><summary>Doctor calls and booking</summary><div class="pick-body"><p>Private calls that never show the doctor’s number, and a direct way to book a session with the clinic.</p></div></details>
+      <details class="pick" name="req"><summary>Reminders</summary><div class="pick-body"><p>Suggested by the AI or added by hand, with a push notification before each one.</p></div></details>
+      <details class="pick" name="req"><summary>Wellness tools</summary><div class="pick-body"><p>Mood tracking, a period tracker, assessments, breathing exercises and journaling.</p></div></details>
+      <details class="pick" name="req"><summary>Subscriptions</summary><div class="pick-body"><p>Four tiers through the app stores, with upgrades, plan changes and extra message packs.</p></div></details>
+      <details class="pick" name="req"><summary>WhatsApp assistant</summary><div class="pick-body"><p>A bilingual bot that answers people who message the doctor on WhatsApp, with the same crisis step.</p></div></details>
+      <details class="pick" name="req"><summary>Admin panel</summary><div class="pick-body"><p>Clinic setup, users and doctors, availability, reports, signup analytics, payment records, data export and audit logs.</p></div></details>
+  </div>
+</div></section>
+
+<section class="section" aria-label="The full story"><div class="wrap chaps">
+  <nav aria-label="On this page"><ol><li><a href="#solution">Solution</a></li><li><a href="#my-role">My role</a></li><li><a href="#discovery">Discovery</a></li><li><a href="#business-value">Business value</a></li><li><a href="#scale">Scale</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#approach">Approach</a></li><li><a href="#safety-and-privacy">Safety &amp; privacy</a></li></ol></nav>
+  <div>
+      <section class="chap" id="solution"><h3>Solution</h3><p>Elicited and documented requirements for a <b>clinician-controlled AI support app</b> (iOS &amp; Android) delivering 24/7 assistance in Arabic and English within a <b>doctor-approved knowledge base</b>.</p></section>
+      <section class="chap" id="my-role"><h3>My role</h3><p>Defined <b>crisis-detection and safety-protocol requirements</b>, and specified the <b>subscription and monetisation model</b>.</p></section>
+      <section class="chap" id="discovery"><h3>Discovery</h3><p>Worked with clinical stakeholders to define a <b>permanently visible Kill Switch</b> and <b>automated crisis-keyword detection</b> in Arabic and English, triggering instant emergency redirection.</p></section>
+      <section class="chap" id="business-value"><h3>Business value</h3><p>Balanced clinical safety with monetisation via a <b>four-tier subscription model</b> spanning AI voice calls, mood tracking, journaling, assessments and direct doctor VoIP calling.</p></section>
+      <section class="chap" id="scale"><h3>Scale</h3><p>iOS &amp; Android, <b>bilingual (Arabic/English)</b>, four subscription tiers (Guest, Free, Basic, Premium).</p><ol class="tiers" aria-hidden="true"><li><i style="height:26px"></i>Guest</li><li><i style="height:50px"></i>Free</li><li><i style="height:78px"></i>Basic</li><li><i style="height:112px"></i>Premium</li></ol></section>
+      <section class="chap" id="challenges"><h3>Challenges</h3><p>Many people <b>delay asking for mental health support, or never do</b>, because of stigma, cost or not knowing where to start. Help existed only during clinic hours, most apps treated Arabic as an afterthought, and <b>a chatbot alone is no safety net</b> for someone in distress. Doctors also needed to speak to patients <b>without exposing their personal phone numbers</b>, and users, doctors, subscriptions and reports were managed in separate places.</p></section>
+      <section class="chap" id="approach"><h3>Approach</h3><p>Requirements discovery turned the client’s idea into a detailed product requirements document and delivery plan. I specified <b>crisis handling, privacy and data-separation requirements first</b>, then bilingual English and Arabic behaviour (including right-to-left) for every flow. As delivery progressed, new ideas from the client were captured as <b>clear, scoped change requests</b> rather than informal asks.</p></section>
+      <section class="chap" id="safety-and-privacy"><h3>Safety &amp; privacy</h3><p>Defined privacy-by-design requirements: health, identity and general data kept in separate services so <b>no single service can read everything</b>, encryption of data at rest and in transit, and an <b>append-only audit log</b> covering admin actions, payments and safety events.</p><ul class="silos" aria-hidden="true"><li><i data-i="shield"></i>Health</li><li><i data-i="shield"></i>Identity</li><li><i data-i="shield"></i>General</li></ul></section>
+    <p class="case-back"><a class="btn btn--line btn--sm" href="work.html"><i data-i="arrow-left"></i> All projects</a></p>
+  </div>
+</div></section></main>
 <div class="wrap"><a class="next" href="case-safety-app.html"><span><small>Next project</small><strong>Passive Mobile Safety App</strong></span><span class="go"><i data-i="arrow-right"></i></span></a></div>
 <section class="section section--tight" aria-labelledby="cta-h">
   <div class="wrap">
-    <div class="cta dark glow">
+    <div class="cta">
       <div>
-        
-        <h2 id="cta-h" style="margin-top:14px">Need someone to make sure your team builds <span class="serif grad-text">the right thing?</span></h2>
+        <h2 id="cta-h">Need someone to make sure your team builds the right thing?</h2>
         <p>Open to Business Analyst / Product Owner roles where I can own outcomes end to end, ideally with a team shipping products at scale.</p>
       </div>
       <div class="cta-actions">
         <a class="btn btn--primary" href="https://wa.me/917855948771" target="_blank" rel="noopener"><i data-i="whatsapp"></i> Hire me on WhatsApp</a>
         <a class="btn btn--ghost" href="assets/Manmathnath Mahanta - Resume.pdf" download><i data-i="download"></i> Download CV</a>
-        <button class="btn btn--ghost" type="button" data-askai><i data-i="sparkles"></i> Ask AI about me</button>
-        <div class="cta-links">
-          <a class="icon-btn" href="https://www.linkedin.com/in/connect-manmath" target="_blank" rel="noopener" aria-label="LinkedIn"><i data-i="linkedin"></i></a>
-          <a class="icon-btn" href="mailto:manmath.contact@gmail.com" aria-label="Email"><i data-i="mail"></i></a>
-          <a class="icon-btn" href="tel:+917855948771" aria-label="Phone"><i data-i="phone"></i></a>
-          <a class="icon-btn" href="https://github.com/Manmath235" target="_blank" rel="noopener" aria-label="GitHub"><i data-i="github"></i></a>
-        </div>
       </div>
     </div>
   </div>

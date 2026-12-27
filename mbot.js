@@ -164,8 +164,8 @@
     var greet = function(){
       if(panel.hidden){ say(LINES[PAGE]); set('sessionStorage', seenKey, '1'); }
     };
-    /* wait until the marked-up brief (home) or the skills board has been read */
-    var brief = document.querySelector('.brief, .trace-grid');
+    /* wait until the project stage (home) or the six steps (skills) have been seen */
+    var brief = document.querySelector('.show, .path');
     if(brief && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es, o){
         if(es[0].boundingClientRect.bottom < 0){ o.disconnect(); setTimeout(greet, 600); }
