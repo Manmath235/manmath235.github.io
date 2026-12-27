@@ -43,21 +43,60 @@
   </div>
 </header>
 <nav class="tabbar" aria-label="Primary mobile"><a href="index.html"><i data-i="home"></i><span>Home</span></a><a href="work.html" aria-current="page"><i data-i="grid"></i><span>Work</span></a><a href="experience.html"><i data-i="briefcase"></i><span>Experience</span></a><a href="skills.html"><i data-i="layers"></i><span>Skills</span></a><a href="writing.html"><i data-i="pen"></i><span>Writing</span></a></nav>
-<main id="main"><section class="section case-page"><div class="wrap case-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span>Clinical Intelligence Platform for Physicians</span></nav>
-  <div class="sheet-in">
-    
-    <span class="eyebrow">Healthcare SaaS · Case study</span>
+<main id="main"><section class="cs-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span>Clinical Intelligence Platform for Physicians</span></nav>
+  <div class="cs-head">
+    <div><span class="eyebrow">Healthcare SaaS · Case study</span>
     <h1>Clinical Intelligence Platform for Physicians</h1>
-    <p class="lede">Defined requirements for a self-serve, multi-seat SaaS platform that gives licensed physicians an AI clinical reasoning workspace, with a separate Super Admin panel for users, subscriptions and AI configuration.</p>
-    <div class="case-banner"><img src="assets/covers/clinical-platform.svg" alt="A heartbeat line, a lab report and dictation go into a workspace and become one structured answer" width="800" height="450"></div>
-    <dl class="facts-grid"><div><dt>Employer</dt><dd>Tech Exactly</dd></div><div><dt>Domain</dt><dd>Healthcare SaaS</dd></div><div><dt>Platform</dt><dd>Provider App + Admin Panel</dd></div><div><dt>Role</dt><dd>Business Analyst</dd></div></dl>
-    <div class="story"><div class="story-row"><h4><i data-i="alert"></i> Business problem</h4><p>Physicians had access to a proven AI clinical reasoning engine, but accounts were provisioned by hand, the interface was a dated WordPress-based UI, and there was no self-serve way for a clinic to sign up, add colleagues and pay.</p></div><div class="story-row"><h4><i data-i="box"></i> Solution</h4><p>A self-serve, seat-based SaaS platform made of two applications: a responsive Provider App for doctors and clinic admins, and a separate internal Admin Panel for the Super Admin covering user administration, content, subscriptions, analytics and AI configuration.</p></div><div class="story-row"><h4><i data-i="compass"></i> Discovery</h4><p>Requirements were consolidated across the original scope document, the client's redlined revised scope, a prototype walkthrough and two discovery calls, then versioned through three PRD revisions as decisions closed: authentication model, trial and signup flow, provider verification, the Super Admin's boundary on clinical content, and Clinic Admin succession.</p></div><div class="story-row"><h4><i data-i="cpu"></i> Challenges</h4><p>The rebuild had to preserve the proven clinical reasoning and prompt architecture exactly, so it was an application-layer rebuild rather than a reasoning redesign. Privacy had to be specified as HIPAA-aligned safeguards while making clear which obligations (certification, legal policies, vendor agreements, client-side controls) remain separate and the client's responsibility. Pricing and seat-billing rules also needed client decisions before billing could be built.</p></div><div class="story-row"><h4><i data-i="box"></i> Requirements defined</h4><dl class="reqs"><div><dt>Sign-up and sign-in</dt><dd>A self-serve trial with immediate access, provider review by the platform admin afterwards, and sign-in by emailed code instead of a password.</dd></div><div><dt>Plans and billing</dt><dd>Seat-based plans, payment methods, invoices, and cancelling or reactivating. A new seat works immediately. A removed seat leaves the bill at the next cycle, with no proration.</dd></div><div><dt>Clinic team</dt><dd>Clinic Admins add colleagues, cut off access at once when needed, and help anyone who is locked out.</dd></div><div><dt>AI workspace</dt><dd>Doctors ask a clinical question or submit a case, and get a structured breakdown instead of a wall of text.</dd></div><div><dt>Saved conversations</dt><dd>Doctors can save, search and reopen a conversation as a live session with its full earlier context.</dd></div><div><dt>Clinical prompt library</dt><dd>Ready-made evaluations, including SOAP notes, cardiovascular, hormone, GI, thyroid and autoimmune.</dd></div><div><dt>Documents and dictation</dt><dd>Upload a lab report for the platform to read, or dictate a question instead of typing it.</dd></div><div><dt>Reports</dt><dd>Polished reports made from a conversation, ready to save or share.</dd></div><div><dt>Admin Panel</dt><dd>Users, subscriptions, analytics, prompts, AI settings and public page content.</dd></div><div><dt>Clinical privacy</dt><dd>The Super Admin has no access to any provider’s clinical content.</dd></div></dl></div><div class="story-row"><h4><i data-i="trend"></i> Clinical experience requirements</h4><p>Expandable multi-layer reasoning sections, colour-coded risk and priority indicators, risk score cards, diagnostic ranking panels, interactive lab interpretation tables, medication summaries, next-data-priority cards, treatment options, lab trend views and exportable provider reports, replacing a text-heavy interface with a card-based dashboard.</p></div></div>
-    <h3 class="sub">Deliverables</h3>
-    <div class="tags"><span class="tag">PRD</span><span class="tag">User Stories</span><span class="tag">Open-items tracker</span></div>
-    <h3 class="sub">Focus areas</h3>
-    <div class="tags"><span class="tag">Seat-based billing</span><span class="tag">HIPAA-aligned</span><span class="tag">Clinical workflows</span></div>
+    <p class="lede">Defined requirements for a self-serve, multi-seat SaaS platform that gives licensed physicians an AI clinical reasoning workspace, with a separate Super Admin panel for users, subscriptions and AI configuration.</p></div>
+    <img src="assets/covers/clinical-platform.svg" alt="A heartbeat line, a lab report and dictation go into a workspace and become one structured answer" width="800" height="450">
   </div>
-<p class="case-back"><a class="btn btn--line btn--sm" href="work.html"><i data-i="arrow-left"></i> All projects</a></p></div></section></main>
+  <dl class="cs-facts"><div><dt>Employer</dt><dd>Tech Exactly</dd></div><div><dt>Domain</dt><dd>Healthcare SaaS</dd></div><div><dt>Platform</dt><dd>Provider App + Admin Panel</dd></div><div><dt>Role</dt><dd>Business Analyst</dd></div><div class="wide"><dt>Deliverables</dt><dd><span>PRD</span><span>User Stories</span><span>Open-items tracker</span></dd></div><div class="wide"><dt>Focus areas</dt><dd><span>Seat-based billing</span><span>HIPAA-aligned</span><span>Clinical workflows</span></dd></div></dl>
+</div></section>
+
+<section class="wrap turn" aria-label="Business problem and solution">
+  <div class="turn-a"><h2>Business problem</h2><p>Physicians had access to a proven AI clinical reasoning engine, but accounts were provisioned by hand, the interface was a dated WordPress-based UI, and there was <b>no self-serve way for a clinic to sign up, add colleagues and pay</b>.</p></div>
+  <div class="turn-b"><h2>Solution</h2><p><b>A self-serve, seat-based SaaS platform</b> made of two applications: a responsive Provider App for doctors and clinic admins, and a separate internal Admin Panel for the Super Admin covering user administration, content, subscriptions, analytics and AI configuration.</p></div>
+</section>
+
+<section class="moment" aria-labelledby="moment-h"><div class="wrap">
+  <h2 id="moment-h">From a wall of text to a structured answer.</h2>
+  <div class="scene scene--answer" role="img" aria-label="On the left, a long wall of text. On the right, the same answer as cards: a risk score, a diagnostic ranking, lab interpretation and treatment options.">
+    <div class="wall" aria-hidden="true"><u style="width:97%"></u><u style="width:99%"></u><u style="width:94%"></u><u style="width:98%"></u><u style="width:100%"></u><u style="width:91%"></u><u style="width:96%"></u><u style="width:99%"></u><u style="width:88%"></u><u style="width:97%"></u><u style="width:95%"></u><u style="width:99%"></u><u style="width:92%"></u><u style="width:98%"></u><u style="width:64%"></u></div>
+    <div class="turns" aria-hidden="true"><i data-i="arrow-right"></i></div>
+    <div class="answer" aria-hidden="true">
+      <div class="risk"><b>Risk score</b><svg viewBox="0 0 120 66"><path d="M10 60A50 50 0 0 1 110 60"/><path class="run" pathLength="100" d="M10 60A50 50 0 0 1 110 60"/></svg></div>
+      <div class="rank"><b>Diagnostic ranking</b><u style="--w:92%"></u><u style="--w:61%"></u><u style="--w:38%"></u></div>
+      <div class="labs"><b>Lab interpretation</b><p><u style="--w:46%"></u><s></s></p><p><u style="--w:34%"></u><s class="hot"></s></p><p><u style="--w:52%"></u><s></s></p></div>
+      <div class="opts"><b>Treatment options</b><p><i data-i="check"></i><u style="--w:74%"></u></p><p><i data-i="check"></i><u style="--w:58%"></u></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="section section--white" aria-labelledby="req-h"><div class="wrap">
+  <h2 id="req-h">Requirements defined</h2>
+  <div class="picker" style="--n:10">
+      <details class="pick" name="req" open><summary>Sign-up and sign-in</summary><div class="pick-body"><p>A self-serve trial with immediate access, provider review by the platform admin afterwards, and sign-in by emailed code instead of a password.</p></div></details>
+      <details class="pick" name="req"><summary>Plans and billing</summary><div class="pick-body"><p>Seat-based plans, payment methods, invoices, and cancelling or reactivating. A new seat works immediately. A removed seat leaves the bill at the next cycle, with no proration.</p></div></details>
+      <details class="pick" name="req"><summary>Clinic team</summary><div class="pick-body"><p>Clinic Admins add colleagues, cut off access at once when needed, and help anyone who is locked out.</p></div></details>
+      <details class="pick" name="req"><summary>AI workspace</summary><div class="pick-body"><p>Doctors ask a clinical question or submit a case, and get a structured breakdown instead of a wall of text.</p></div></details>
+      <details class="pick" name="req"><summary>Saved conversations</summary><div class="pick-body"><p>Doctors can save, search and reopen a conversation as a live session with its full earlier context.</p></div></details>
+      <details class="pick" name="req"><summary>Clinical prompt library</summary><div class="pick-body"><p>Ready-made evaluations, including SOAP notes, cardiovascular, hormone, GI, thyroid and autoimmune.</p></div></details>
+      <details class="pick" name="req"><summary>Documents and dictation</summary><div class="pick-body"><p>Upload a lab report for the platform to read, or dictate a question instead of typing it.</p></div></details>
+      <details class="pick" name="req"><summary>Reports</summary><div class="pick-body"><p>Polished reports made from a conversation, ready to save or share.</p></div></details>
+      <details class="pick" name="req"><summary>Admin Panel</summary><div class="pick-body"><p>Users, subscriptions, analytics, prompts, AI settings and public page content.</p></div></details>
+      <details class="pick" name="req"><summary>Clinical privacy</summary><div class="pick-body"><p>The Super Admin has no access to any provider’s clinical content.</p></div></details>
+  </div>
+</div></section>
+
+<section class="section" aria-label="The full story"><div class="wrap chaps">
+  <nav aria-label="On this page"><ol><li><a href="#discovery">Discovery</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#clinical-experience-requirements">Clinical experience requirements</a></li></ol></nav>
+  <div>
+      <section class="chap" id="discovery"><h3>Discovery</h3><p>Requirements were consolidated across the original scope document, the client's redlined revised scope, a prototype walkthrough and two discovery calls, then <b>versioned through three PRD revisions</b> as decisions closed: authentication model, trial and signup flow, provider verification, the Super Admin's boundary on clinical content, and Clinic Admin succession.</p></section>
+      <section class="chap" id="challenges"><h3>Challenges</h3><p>The rebuild had to <b>preserve the proven clinical reasoning and prompt architecture exactly</b>, so it was an application-layer rebuild rather than a reasoning redesign. Privacy had to be specified as <b>HIPAA-aligned safeguards</b> while making clear which obligations (certification, legal policies, vendor agreements, client-side controls) remain separate and the client's responsibility. Pricing and seat-billing rules also needed client decisions before billing could be built.</p></section>
+      <section class="chap" id="clinical-experience-requirements"><h3>Clinical experience requirements</h3><p>Expandable multi-layer reasoning sections, colour-coded risk and priority indicators, risk score cards, diagnostic ranking panels, interactive lab interpretation tables, medication summaries, next-data-priority cards, treatment options, lab trend views and exportable provider reports, <b>replacing a text-heavy interface with a card-based dashboard</b>.</p></section>
+    <p class="case-back"><a class="btn btn--line btn--sm" href="work.html"><i data-i="arrow-left"></i> All projects</a></p>
+  </div>
+</div></section></main>
 <div class="wrap"><a class="next" href="case-conversation-commerce.html"><span><small>Next project</small><strong>Conversation-to-Commerce</strong></span><span class="go"><i data-i="arrow-right"></i></span></a></div>
 <section class="section section--tight" aria-labelledby="cta-h">
   <div class="wrap">

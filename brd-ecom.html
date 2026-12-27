@@ -10,7 +10,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400..800&display=swap">
 <meta name="theme-color" content="#0A1324">
 
 <title>E-Commerce Platform BRD · Manmathnath Mahanta</title>
@@ -59,8 +59,8 @@
   --orange-d:rgba(217,72,15,0.10);
   --purple:#1D3A6E;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  --display:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
-  --body:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  --display:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  --body:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
   --r:5px;--rl:10px;--rxl:16px;
   --sidebar-w:260px;
   --topbar-h:52px;
@@ -141,7 +141,7 @@ a:hover{text-decoration:underline}
 }
 .sb-doc-card::before{
   content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));
+  background:var(--gold);
 }
 .sb-doc-type{font-family:var(--mono);font-size:.6rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
 .sb-doc-title{font-family:var(--display);font-size:.82rem;font-weight:600;color:var(--fg);line-height:1.3;margin-bottom:10px}
@@ -174,7 +174,7 @@ a:hover{text-decoration:underline}
 /* ── COVER ── */
 .doc-cover{
   padding:40px 40px 32px;
-  background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 50%,#FFFFFF 100%);
+  background:var(--ink);
   border-bottom:1px solid var(--border);
   position:relative;overflow:hidden;
 }
@@ -198,7 +198,7 @@ a:hover{text-decoration:underline}
   color:var(--fg);letter-spacing:-.03em;line-height:1.15;margin-bottom:6px;
 }
 .cover-title span{color:var(--gold2)}
-.cover-subtitle{font-size:.92rem;color:var(--fg2);margin-bottom:24px;font-style:italic}
+.cover-subtitle{font-size:.92rem;color:var(--fg2);margin-bottom:24px;font-style:normal}
 .cover-meta-grid{
   display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
 }
@@ -223,7 +223,7 @@ a:hover{text-decoration:underline}
   flex-shrink:0;
 }
 .sec-title{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--fg);letter-spacing:-.02em}
-.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.sec-line{flex:1;height:1px;background:var(--border)}
 
 .subsec{margin-bottom:24px}
 .subsec-title{
@@ -317,7 +317,7 @@ td strong,td b{color:var(--fg)}
 }
 .fs-action{flex:1;padding:10px 14px;font-size:.81rem;color:var(--fg2);min-width:0}
 .fs-action strong{color:var(--fg)}
-.fs-response{width:220px;flex-shrink:0;padding:10px 14px;font-size:.78rem;color:var(--fg3);border-left:1px solid var(--border2);font-style:italic}
+.fs-response{width:220px;flex-shrink:0;padding:10px 14px;font-size:.78rem;color:var(--fg3);border-left:1px solid var(--border2);font-style:normal}
 
 /* ── RISK TABLE COLORS ── */
 .risk-h{color:var(--red);font-weight:600}
@@ -488,7 +488,7 @@ td strong,td b{color:var(--fg)}
 :root[data-theme="dark"]{color-scheme:dark;--ink:#070D1A;--ink2:#0D182C;--ink3:#0D182C;--ink4:#13223D;--border:rgba(255,255,255,.11);--border2:rgba(255,255,255,.07);--fg:#E8ECF4;--fg2:#C4CDDB;--fg3:#97A3B8;--gold:#8FB0FF;--gold2:#8FB0FF;--gold-d:rgba(143,176,255,.12);--gold-m:rgba(143,176,255,.30);--gold-b:rgba(143,176,255,.45);--blue:#8FB0FF;--blue-d:rgba(143,176,255,.12);--blue-b:rgba(143,176,255,.30);--green:#8FB0FF;--green-d:rgba(143,176,255,.12);--purple:#8FB0FF;--purple-d:rgba(143,176,255,.12);--teal:#8FB0FF;--teal-d:rgba(143,176,255,.12);--teal-m:rgba(143,176,255,.30);--red:#FF8A3D;--red-d:rgba(255,138,61,.14);--orange:#FF8A3D;--orange-d:rgba(255,138,61,.14);--asis:#FF8A3D;--asis-d:rgba(255,138,61,.14);--asis-m:rgba(255,138,61,.32)}
 
 [data-theme="dark"] .topbar{background:rgba(7,13,26,.82)!important}
-[data-theme="dark"] .doc-cover{background:linear-gradient(160deg,#070D1A 0%,#0D182C 55%,#13223D 100%)!important}
+[data-theme="dark"] .doc-cover{background:#0D182C!important}
 </style>
 </head>
 <body>
@@ -507,7 +507,7 @@ td strong,td b{color:var(--fg)}
   </div>
   <div class="topbar-right">
     <span class="ver-chip">v1.0 · Final</span>
-    <span class="conf-chip">Confidential</span>
+    <span class="conf-chip">Personal project</span>
   </div>
 </div>
 
@@ -545,7 +545,7 @@ td strong,td b{color:var(--fg)}
   <div class="sb-link" onclick="navTo('s12',this)"><i class="bi bi-pen"></i> Sign-Off <span class="sb-num">§12</span></div>
   <div class="sb-divider"></div>
   <span class="sb-label">Author</span>
-  <div style="padding:0 16px 8px;font-size:.78rem;color:var(--fg2)">Manmathnath Mahanta<br><span style="font-family:var(--mono);font-size:.65rem;color:var(--fg3)">Business Analyst · Tech Exactly</span></div>
+  <div style="padding:0 16px 8px;font-size:.78rem;color:var(--fg2)">Manmathnath Mahanta<br><span style="font-family:var(--mono);font-size:.65rem;color:var(--fg3)">Business Analyst · Personal project</span></div>
 </aside>
 
 <!-- MAIN CONTENT -->
@@ -578,7 +578,7 @@ td strong,td b{color:var(--fg)}
     <div class="cover-meta-cell"><div class="cmc-label">Date</div><div class="cmc-val">June 2025</div></div>
     <div class="cover-meta-cell"><div class="cmc-label">Status</div><div class="cmc-val green">● Final</div></div>
     <div class="cover-meta-cell"><div class="cmc-label">Total Requirements</div><div class="cmc-val gold">36 across 7 modules</div></div>
-    <div class="cover-meta-cell"><div class="cmc-label">Confidentiality</div><div class="cmc-val red">Confidential</div></div>
+    <div class="cover-meta-cell"><div class="cmc-label">Type</div><div class="cmc-val">Personal project</div></div>
   </div>
 </div>
 
@@ -669,7 +669,7 @@ td strong,td b{color:var(--fg)}
         <tr><td>Go-Live Approval</td><td>C</td><td>C</td><td>C</td><td><strong>A</strong></td><td>I</td></tr>
       </tbody>
     </table></div>
-    <div style="font-family:var(--mono);font-size:.65rem;color:var(--fg3);margin-top:6px;font-style:italic">R = Responsible &nbsp;·&nbsp; A = Accountable &nbsp;·&nbsp; C = Consulted &nbsp;·&nbsp; I = Informed</div>
+    <div style="font-family:var(--mono);font-size:.65rem;color:var(--fg3);margin-top:6px;font-style:normal">R = Responsible &nbsp;·&nbsp; A = Accountable &nbsp;·&nbsp; C = Consulted &nbsp;·&nbsp; I = Informed</div>
   </div>
 </section>
 
@@ -948,7 +948,7 @@ td strong,td b{color:var(--fg)}
     </div>
     <div class="so-row">
       <div class="so-cell" style="color:var(--fg);font-weight:600">Manmathnath Mahanta</div>
-      <div class="so-cell">Business Analyst · Tech Exactly</div>
+      <div class="so-cell">Business Analyst · Personal project</div>
       <div class="so-cell"><span class="sig-ok"><i class="bi bi-check-circle-fill"></i> Approved</span></div>
       <div class="so-cell" style="font-family:var(--mono);font-size:.72rem">June 2025</div>
     </div>
@@ -976,7 +976,7 @@ td strong,td b{color:var(--fg)}
 <!-- FOOTER -->
 <div class="doc-footer">
   <div class="footer-id">BRD-ECOM-2025-001 &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; June 2025 &nbsp;·&nbsp; Manmathnath Mahanta — Business Analyst</div>
-  <div class="footer-tag"><i class="bi bi-lock-fill" style="color:var(--red);font-size:.65rem"></i> Confidential</div>
+  <div class="footer-tag">Personal project</div>
 </div>
 
 </main>

@@ -43,23 +43,43 @@
   </div>
 </header>
 <nav class="tabbar" aria-label="Primary mobile"><a href="index.html"><i data-i="home"></i><span>Home</span></a><a href="work.html" aria-current="page"><i data-i="grid"></i><span>Work</span></a><a href="experience.html"><i data-i="briefcase"></i><span>Experience</span></a><a href="skills.html"><i data-i="layers"></i><span>Skills</span></a><a href="writing.html"><i data-i="pen"></i><span>Writing</span></a></nav>
-<main id="main"><section class="section case-page"><div class="wrap case-wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span>Conversation-to-Commerce: Ordering Food from a Social Comment</span></nav>
-  <div class="sheet-in">
-    <span class="eyebrow">Product concept · Self-initiated</span>
+<main id="main"><section class="cs-top"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="work.html">Work</a><span aria-hidden="true">/</span><span>Conversation-to-Commerce: Ordering Food from a Social Comment</span></nav>
+  <div class="cs-head">
+    <div><span class="eyebrow">Product concept · Self-initiated</span>
     <h1>Conversation-to-Commerce: Ordering Food from a Social Comment</h1>
-    <p class="lede">An AI that reads purchase intent from a social comment and completes the order in a private DM, so a casual craving becomes a confirmed order without leaving the app the user is already in.</p>
-    <div class="case-banner case-banner--wide"><img src="assets/covers/conversation-commerce.svg" alt="A speech bubble with a bite taken out of it" width="800" height="400"></div>
-    <div class="sheet-actions" style="margin-bottom:22px"><a class="btn btn--dark btn--sm" href="assets/projects/Conversation_to_Commerce/prototype.html" target="_blank" rel="noopener"><i data-i="external"></i> Open prototype</a><a class="btn btn--line btn--sm" href="assets/projects/Conversation_to_Commerce/Social_Commerce_AI_Case_Study.pdf" download><i data-i="download"></i> Case study PDF</a></div>
-    <div class="embed embed--phone"><iframe src="assets/projects/Conversation_to_Commerce/prototype.html" title="Conversation-to-Commerce clickable prototype" loading="lazy"></iframe></div>
-    <p class="embed-note">Tap through the prototype above, or use its arrows. Brand names, prices and addresses are illustrative.</p>
-    <dl class="facts-grid"><div><dt>Type</dt><dd>Self-initiated concept</dd></div><div><dt>Domain</dt><dd>Social commerce · Food delivery</dd></div><div><dt>Deliverables</dt><dd>Case study + prototype</dd></div><div><dt>Role</dt><dd>Product / Business Analyst</dd></div></dl>
-    <div class="story"><div class="story-row"><h4><i data-i="alert"></i> Business problem</h4><p>People discover food on social media, in reels, posts and group chats, but buying still means leaving the app, opening a delivery app, finding the restaurant and dish again and rebuilding the order. Purchase intent fades at every step.</p></div><div class="story-row"><h4><i data-i="compass"></i> Discovery</h4><p>The obvious first idea, ordering from a comment through a quick form, failed one test: if the user still picks the restaurant, types the address and pays, opening the delivery app is faster. Changing the entry point did not remove the work.</p></div><div class="story-row"><h4><i data-i="target"></i> The reframe</h4><p>Capture intent at the moment of discovery, where the delivery app is weakest, instead of building &ldquo;another way to order&rdquo;.</p></div><div class="story-row"><h4><i data-i="box"></i> Solution</h4><p>An AI assistant detects genuine purchase intent in a public comment, moves the conversation to a private DM, rebuilds the order from the user&rsquo;s past orders and asks for one tap to confirm, with live tracking in the same thread.</p></div><div class="story-row"><h4><i data-i="shield"></i> Why a private channel</h4><p>The trigger is public, but the transaction is private: address, phone and payment details never appear in a public post.</p></div><div class="story-row"><h4><i data-i="info"></i> Real-world constraints</h4><p>Platform messaging rules let a business reply only after the user interacts first, within a time window, and never cold-message. Monitoring social mentions at scale is costly because of API read pricing. Both shaped the design: narrow brand-owned triggers and opt-in follow-ups.</p></div><div class="story-row"><h4><i data-i="layers"></i> Build decision</h4><p>Recommended building it in-house inside one delivery platform, reusing its catalog, payments and tracking, rather than as a third-party layer facing a cold start and two-sided integration.</p></div><div class="story-row"><h4><i data-i="chart"></i> Measuring success</h4><p>Incremental social-attributed orders, intent-to-order conversion, time from comment to confirmation, account-link rate, cost per captured order and repeat rate.</p></div><div class="story-row"><h4><i data-i="users"></i> My role</h4><p>Framed the problem, challenged the first idea, designed the end-to-end journey and solution architecture, analysed platform constraints and the build decision, and built the clickable prototype.</p></div></div>
-    <h3 class="sub">Deliverables</h3>
-    <div class="tags"><span class="tag">Product case study (PDF)</span><span class="tag">Clickable prototype</span><span class="tag">Current vs proposed journey</span><span class="tag">Solution architecture</span><span class="tag">Success metrics</span><span class="tag">Risks &amp; roadmap</span></div>
-    <h3 class="sub">Focus areas</h3>
-    <div class="tags"><span class="tag">Problem framing</span><span class="tag">AI intent detection</span><span class="tag">Conversational commerce</span><span class="tag">Platform constraints</span></div>
+    <p class="lede">An AI that reads purchase intent from a social comment and completes the order in a private DM, so a casual craving becomes a confirmed order without leaving the app the user is already in.</p></div>
+    <img src="assets/covers/conversation-commerce.svg" alt="A speech bubble with a bite taken out of it" width="800" height="400">
   </div>
-<p class="case-back"><a class="btn btn--line btn--sm" href="work.html"><i data-i="arrow-left"></i> All projects</a></p></div></section></main>
+  <dl class="cs-facts"><div><dt>Type</dt><dd>Self-initiated concept</dd></div><div><dt>Domain</dt><dd>Social commerce · Food delivery</dd></div><div><dt>Deliverables</dt><dd>Case study + prototype</dd></div><div><dt>Role</dt><dd>Product / Business Analyst</dd></div></dl>
+</div></section>
+
+<section class="wrap turn" aria-label="Business problem and solution">
+  <div class="turn-a"><h2>Business problem</h2><p>People discover food on social media, in reels, posts and group chats, but buying still means leaving the app, opening a delivery app, finding the restaurant and dish again and rebuilding the order. <b>Purchase intent fades at every step</b>.</p></div>
+  <div class="turn-b"><h2>Solution</h2><p>An AI assistant detects genuine purchase intent in a public comment, moves the conversation to a private DM, rebuilds the order from the user&rsquo;s past orders and <b>asks for one tap to confirm</b>, with live tracking in the same thread.</p></div>
+</section>
+
+<section class="moment" aria-labelledby="moment-h"><div class="wrap">
+  <h2 id="moment-h">Tap through it.</h2>
+  <div class="embed embed--phone"><iframe src="assets/projects/Conversation_to_Commerce/prototype.html" title="Conversation-to-Commerce clickable prototype" loading="lazy"></iframe></div>
+  <p class="embed-note">Tap through the prototype above, or use its arrows. Brand names, prices and addresses are illustrative.</p>
+  <div class="sheet-actions"><a class="btn btn--dark btn--sm" href="assets/projects/Conversation_to_Commerce/prototype.html" target="_blank" rel="noopener"><i data-i="external"></i> Open prototype</a><a class="btn btn--line btn--sm" href="assets/projects/Conversation_to_Commerce/Social_Commerce_AI_Case_Study.pdf" download><i data-i="download"></i> Case study PDF</a></div>
+</div></section>
+
+<section class="section" aria-label="The full story"><div class="wrap chaps">
+  <nav aria-label="On this page"><ol><li><a href="#discovery">Discovery</a></li><li><a href="#the-reframe">The reframe</a></li><li><a href="#why-a-private-channel">Why a private channel</a></li><li><a href="#real-world-constraints">Real-world constraints</a></li><li><a href="#build-decision">Build decision</a></li><li><a href="#measuring-success">Measuring success</a></li><li><a href="#my-role">My role</a></li><li><a href="#deliverables">Deliverables</a></li><li><a href="#focus-areas">Focus areas</a></li></ol></nav>
+  <div>
+      <section class="chap" id="discovery"><h3>Discovery</h3><p>The obvious first idea, ordering from a comment through a quick form, failed one test: if the user still picks the restaurant, types the address and pays, opening the delivery app is faster. <b>Changing the entry point did not remove the work</b>.</p></section>
+      <section class="chap" id="the-reframe"><h3>The reframe</h3><p><b>Capture intent at the moment of discovery</b>, where the delivery app is weakest, instead of building &ldquo;another way to order&rdquo;.</p></section>
+      <section class="chap" id="why-a-private-channel"><h3>Why a private channel</h3><p><b>The trigger is public, but the transaction is private</b>: address, phone and payment details never appear in a public post.</p></section>
+      <section class="chap" id="real-world-constraints"><h3>Real-world constraints</h3><p>Platform messaging rules let a business reply only after the user interacts first, within a time window, and <b>never cold-message</b>. Monitoring social mentions at scale is costly because of API read pricing. Both shaped the design: narrow brand-owned triggers and opt-in follow-ups.</p></section>
+      <section class="chap" id="build-decision"><h3>Build decision</h3><p>Recommended building it <b>in-house inside one delivery platform</b>, reusing its catalog, payments and tracking, rather than as a third-party layer facing a cold start and two-sided integration.</p></section>
+      <section class="chap" id="measuring-success"><h3>Measuring success</h3><p>Incremental social-attributed orders, intent-to-order conversion, time from comment to confirmation, account-link rate, cost per captured order and repeat rate.</p></section>
+      <section class="chap" id="my-role"><h3>My role</h3><p>Framed the problem, <b>challenged the first idea</b>, designed the end-to-end journey and solution architecture, analysed platform constraints and the build decision, and built the clickable prototype.</p></section>
+      <section class="chap" id="deliverables"><h3>Deliverables</h3><ul class="chips"><li>Product case study (PDF)</li><li>Clickable prototype</li><li>Current vs proposed journey</li><li>Solution architecture</li><li>Success metrics</li><li>Risks &amp; roadmap</li></ul></section>
+      <section class="chap" id="focus-areas"><h3>Focus areas</h3><ul class="chips"><li>Problem framing</li><li>AI intent detection</li><li>Conversational commerce</li><li>Platform constraints</li></ul></section>
+    <p class="case-back"><a class="btn btn--line btn--sm" href="work.html"><i data-i="arrow-left"></i> All projects</a></p>
+  </div>
+</div></section></main>
 <div class="wrap"><a class="next" href="case-ev.html"><span><small>Next project</small><strong>India EV Market Analysis</strong></span><span class="go"><i data-i="arrow-right"></i></span></a></div>
 <section class="section section--tight" aria-labelledby="cta-h">
   <div class="wrap">

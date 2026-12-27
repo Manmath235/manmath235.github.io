@@ -53,6 +53,16 @@
     'clipboard':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
     'trend':'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
     'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    'mobile':'<rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M11 18.2h2"/>',
+    'dish':'<path d="M4 9.5a10.5 10.5 0 0 0 10.5 10.5zM9.3 14.7 14 10M14 6.2a3.8 3.8 0 0 1 3.8 3.8M14 2.6a7.4 7.4 0 0 1 7.4 7.4"/>',
+    'car':'<path d="m5 11 1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4.5 11h15a1.5 1.5 0 0 1 1.5 1.5V17H3v-4.5A1.5 1.5 0 0 1 4.5 11zM5.5 17v2.5M18.5 17v2.5M7 14h1M16 14h1"/>',
+    'cylinder':'<path d="M9 7.5h6a4 4 0 0 1 4 4V17a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 17v-5.5a4 4 0 0 1 4-4zM8.3 7.5V3h7.4v4.5M5 13.5h14"/>',
+    'umbrella':'<path d="M12 2.5V4M3 13a9 9 0 0 1 18 0zM12 13v5.8a2.2 2.2 0 0 1-4.4 0"/>',
+    'bank':'<path d="M3 9.5 12 4l9 5.5zM5.5 9.5V17M10 9.5V17M14 9.5V17M18.5 9.5V17M3 20h18"/>',
+    'bin':'<path d="M4.5 7h15M9 7V4.5h6V7M6 7l1.2 13.5h9.6L18 7M10 11v5.5M14 11v5.5"/>',
+    'lock':'<rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.8v2"/>',
+    'image':'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 18 5.5-5 3.5 3 3-2.5 4.5 4"/>',
+    'flag':'<path d="M5 21V4M5 4.5c5-2.5 9 2.5 14 0v9c-5 2.5-9-2.5-14 0"/>',
     'pause':'<path d="M8.5 5.5v13M15.5 5.5v13"/>',
     'play':'<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>'
   };
@@ -105,10 +115,6 @@
   (function(){
     var cards = document.querySelectorAll('[data-group]');
     if(!cards.length) return;
-    document.querySelectorAll('[data-project-count]').forEach(function(el){
-      var off = parseInt(el.getAttribute('data-project-count'), 10) || 0;
-      el.textContent = Math.max(0, cards.length + off) + (el.hasAttribute('data-plain') ? '' : '+');
-    });
     filters.forEach(function(btn){
       var f = btn.getAttribute('data-filter'), n = 0, span = btn.querySelector('span');
       cards.forEach(function(c){ if(f==='all' || c.getAttribute('data-group')===f) n++; });
@@ -116,28 +122,8 @@
     });
   })();
 
-  /* ---------- EMPLOYER SEALS ---------- */
-  var sealN = 0;
+  /* months since year 0, used by the career chart */
   function ym(v){ if(v === 'now'){ var d = new Date(); return d.getFullYear()*12 + d.getMonth(); } var a = v.split('-'); return (+a[0])*12 + (+a[1]-1); }
-  function buildSeals(root){
-    var start = ym(document.documentElement.getAttribute('data-career-start') || '2023-03'), now = ym('now'), total = Math.max(1, now - start);
-    (root || document).querySelectorAll('.seal--tenure:not([data-built])').forEach(function(el){
-      var gid = 'sealg' + (++sealN), from = ym(el.getAttribute('data-from')), to = ym(el.getAttribute('data-to') || 'now');
-      var pct = 100; // full ring: a complete border in the company's colours, not a share of career
-      el.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="' + gid +
-        '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--sa)"/><stop offset="1" style="stop-color:var(--sb)"/></linearGradient></defs>' +
-        '<circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45" pathLength="100" stroke="url(#' + gid + ')"/></svg>');
-      el.setAttribute('data-built', '');
-      el._pct = pct;
-      if(RM || !('IntersectionObserver' in window)) el.style.setProperty('--p', pct);
-      else sealIO.observe(el);
-    });
-  }
-  var sealIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ var el = e.target; setTimeout(function(){ el.style.setProperty('--p', el._pct); }, 250); sealIO.unobserve(el); } });
-  }, {threshold:.5}) : null;
-  window.buildSeals = buildSeals;
-  buildSeals();
 
   /* ---------- SCENES ----------
      Every scene ships in its final state. It is rewound before it is seen and plays once. */

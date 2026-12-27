@@ -10,7 +10,7 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400..800&display=swap">
 <meta name="theme-color" content="#0A1324">
 
 <title>Employee Onboarding Process Map · Manmathnath Mahanta</title>
@@ -67,8 +67,8 @@
   --asis-d:rgba(217,72,15,0.10);
   --asis-m:rgba(217,72,15,0.28);
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  --display:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
-  --body:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  --display:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
+  --body:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji";
   --r:5px;--rl:10px;--rxl:16px;
   --sidebar-w:260px;
   --topbar-h:52px;
@@ -152,7 +152,7 @@ a:hover{text-decoration:underline}
 }
 .sb-doc-card::before{
   content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--asis),var(--teal),var(--asis));
+  background:var(--asis);
 }
 .sb-doc-type{font-family:var(--mono);font-size:.6rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
 .sb-doc-title{font-family:var(--display);font-size:.82rem;font-weight:600;color:var(--fg);line-height:1.3;margin-bottom:10px}
@@ -182,7 +182,7 @@ a:hover{text-decoration:underline}
 /* ── COVER ── */
 .doc-cover{
   padding:40px 40px 32px;
-  background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 50%,#FFFFFF 100%);
+  background:var(--ink);
   border-bottom:1px solid var(--border);
   position:relative;overflow:hidden;
 }
@@ -209,7 +209,7 @@ a:hover{text-decoration:underline}
 }
 .cover-title .asis-col{color:var(--asis)}
 .cover-title .tobe-col{color:var(--teal)}
-.cover-subtitle{font-size:.92rem;color:var(--fg2);margin-bottom:24px;font-style:italic}
+.cover-subtitle{font-size:.92rem;color:var(--fg2);margin-bottom:24px;font-style:normal}
 .cover-meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .cover-meta-cell{
   background:rgba(29,58,110,.04);border:1px solid var(--border);
@@ -254,7 +254,7 @@ a:hover{text-decoration:underline}
   flex-shrink:0;
 }
 .sec-title{font-family:var(--display);font-size:1.1rem;font-weight:700;color:var(--fg);letter-spacing:-.02em}
-.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent);min-width:30px}
+.sec-line{flex:1;height:1px;background:var(--border);min-width:30px}
 
 .subsec{margin-bottom:24px}
 .subsec-title{
@@ -449,11 +449,11 @@ td strong,td b{color:var(--fg)}
   padding:20px 18px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;
 }
 .roadmap-phase::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
-.roadmap-phase.phase1::before{background:linear-gradient(90deg,var(--blue),transparent)}
-.roadmap-phase.phase2::before{background:linear-gradient(90deg,var(--gold2),transparent)}
-.roadmap-phase.phase3::before{background:linear-gradient(90deg,var(--purple),transparent)}
-.roadmap-phase.phase4::before{background:linear-gradient(90deg,var(--asis),transparent)}
-.roadmap-phase.phase5::before{background:linear-gradient(90deg,var(--teal),transparent)}
+.roadmap-phase.phase1::before{background:var(--blue)}
+.roadmap-phase.phase2::before{background:var(--gold2)}
+.roadmap-phase.phase3::before{background:var(--purple)}
+.roadmap-phase.phase4::before{background:var(--asis)}
+.roadmap-phase.phase5::before{background:var(--teal)}
 .roadmap-phase:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 14px 36px rgba(30,34,44,.4)}
 .roadmap-phase-num{font-family:var(--mono);font-size:.6rem;color:var(--fg3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .roadmap-phase-title{font-family:var(--display);font-size:.9rem;font-weight:700;margin-bottom:4px}
@@ -619,7 +619,7 @@ td strong,td b{color:var(--fg)}
 :root[data-theme="dark"]{color-scheme:dark;--ink:#070D1A;--ink2:#0D182C;--ink3:#0D182C;--ink4:#13223D;--border:rgba(255,255,255,.11);--border2:rgba(255,255,255,.07);--fg:#E8ECF4;--fg2:#C4CDDB;--fg3:#97A3B8;--gold:#8FB0FF;--gold2:#8FB0FF;--gold-d:rgba(143,176,255,.12);--gold-m:rgba(143,176,255,.30);--gold-b:rgba(143,176,255,.45);--blue:#8FB0FF;--blue-d:rgba(143,176,255,.12);--blue-b:rgba(143,176,255,.30);--green:#8FB0FF;--green-d:rgba(143,176,255,.12);--purple:#8FB0FF;--purple-d:rgba(143,176,255,.12);--teal:#8FB0FF;--teal-d:rgba(143,176,255,.12);--teal-m:rgba(143,176,255,.30);--red:#FF8A3D;--red-d:rgba(255,138,61,.14);--orange:#FF8A3D;--orange-d:rgba(255,138,61,.14);--asis:#FF8A3D;--asis-d:rgba(255,138,61,.14);--asis-m:rgba(255,138,61,.32)}
 
 [data-theme="dark"] .topbar{background:rgba(7,13,26,.82)!important}
-[data-theme="dark"] .doc-cover{background:linear-gradient(160deg,#070D1A 0%,#0D182C 55%,#13223D 100%)!important}
+[data-theme="dark"] .doc-cover{background:#0D182C!important}
 </style>
 </head>
 <body>
@@ -637,7 +637,7 @@ td strong,td b{color:var(--fg)}
   </div>
   <div class="topbar-right">
     <span class="ver-chip">v1.0 · Final</span>
-    <span class="conf-chip">Confidential</span>
+    <span class="conf-chip">Personal project</span>
   </div>
 </div>
 
@@ -671,7 +671,7 @@ td strong,td b{color:var(--fg)}
   <div class="sb-link" onclick="navTo('s-roadmap',this)"><i class="bi bi-calendar3"></i> Implementation Roadmap <span class="sb-num">§9</span></div>
   <div class="sb-divider"></div>
   <span class="sb-label">Author</span>
-  <div style="padding:0 16px 8px;font-size:.78rem;color:var(--fg2)">Manmathnath Mahanta<br><span style="font-family:var(--mono);font-size:.65rem;color:var(--fg3)">Business Analyst · Tech Exactly</span></div>
+  <div style="padding:0 16px 8px;font-size:.78rem;color:var(--fg2)">Manmathnath Mahanta<br><span style="font-family:var(--mono);font-size:.65rem;color:var(--fg3)">Business Analyst · Personal project</span></div>
 </aside>
 
 <!-- MAIN -->
@@ -1296,8 +1296,8 @@ td strong,td b{color:var(--fg)}
 
 <!-- FOOTER -->
 <div class="doc-footer">
-  <div class="footer-id">PMP-EMP-2025-001 &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; June 2025 &nbsp;·&nbsp; Manmathnath Mahanta — Business Analyst · Tech Exactly</div>
-  <div class="footer-tag"><i class="bi bi-lock-fill" style="color:var(--red);font-size:.65rem"></i> Confidential</div>
+  <div class="footer-id">PMP-EMP-2025-001 &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; June 2025 &nbsp;·&nbsp; Manmathnath Mahanta — Business Analyst · Personal project</div>
+  <div class="footer-tag">Personal project</div>
 </div>
 
 </main>

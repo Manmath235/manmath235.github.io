@@ -1,11 +1,9 @@
 :root{
   --bg:#F6F5F2; --panel:#FFFFFF; --text:#0E1729; --text-2:#334155; --muted:#5B6474;
   --border:#E5E2DC; --green:#1D3A6E; --orange:#D9480F; --navy:#0A1324;
-  --grad:linear-gradient(135deg,#EE4B1F 0%,#F57A1E 45%,#FFA41B 100%);
-  --display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --serif:"Instrument Serif",Georgia,serif;
+  --grad:#F26B1D;
+  --display:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --body:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -21,9 +19,9 @@ img{max-width:100%;height:auto;display:block}
 .top-back:hover{border-color:#fff}
 article{max-width:760px;margin:0 auto;padding:40px 20px 90px}
 .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;margin-bottom:34px;box-shadow:0 30px 70px -36px rgba(6,12,24,.6)}
-.meta{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.meta{font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0;color:var(--orange);margin-bottom:16px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1;letter-spacing:-.035em;margin-bottom:28px}
-h1 em{font-family:var(--serif);font-weight:400;font-size:1.08em;letter-spacing:-.01em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+h1 em{font-style:normal}
 h2{font-family:var(--display);font-weight:800;font-size:clamp(23px,3vw,29px);line-height:1.2;letter-spacing:-.025em;margin:48px 0 14px;color:var(--text)}
 h3{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:-.01em;margin:22px 0 6px}
 p{color:var(--text-2);margin-bottom:16px}
@@ -40,13 +38,13 @@ li::marker{color:var(--orange)}
 .skill{border-left:3px solid var(--orange);padding:2px 0 2px 16px;margin:18px 0 0;color:var(--text)}
 .skill b{color:var(--green)}
 .prompt{border:1px solid var(--border);border-left:4px solid var(--orange);background:var(--panel);border-radius:10px;padding:16px 20px;margin:0 0 18px;
-  font-family:var(--mono);font-size:14px;line-height:1.65;color:var(--text)}
+  font-family:var(--body);font-size:14px;line-height:1.65;color:var(--text)}
 
 /* ================= INTERACTIVE GRAPHICS ================= */
 :root{--green-d:rgba(29,58,110,.10);--orange-d:rgba(217,72,15,.10)}
 .viz{margin:30px 0 34px}
 @media(min-width:1000px){.viz.wide{margin-left:-70px;margin-right:-70px}}
-.viz-cap{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.viz-cap{font-family:var(--body);font-size:14px;letter-spacing:0;color:var(--muted);margin-bottom:12px}
 .card{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:18px 20px;
   transition:transform .3s,border-color .3s,box-shadow .3s}
 .card:hover{transform:translateY(-4px);border-color:rgba(217,72,15,.4);box-shadow:0 14px 34px rgba(30,34,44,.12)}
@@ -59,11 +57,11 @@ li::marker{color:var(--orange)}
 @media(max-width:900px){.grid.c5{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:1fr}}
 @media(max-width:600px){.grid.c2,.grid.c5{grid-template-columns:1fr}}
 .card .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;
-  font-family:var(--mono);font-size:13px;font-weight:700;margin-bottom:10px}
+  font-family:var(--body);font-size:13px;font-weight:700;margin-bottom:10px}
 .card.hot{border-top:3px solid var(--orange)}
 .card.hot .num{background:var(--orange)}
 .card.cool{border-top:3px solid var(--green)}
-.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;
+.tag{display:inline-block;font-family:var(--body);font-size:13px;letter-spacing:0;border-radius:999px;
   padding:3px 10px;margin-bottom:10px;color:var(--green);background:var(--green-d);border:1px solid rgba(29,58,110,.25)}
 .tag.o{color:var(--orange);background:var(--orange-d);border-color:rgba(217,72,15,.3)}
 /* explorer (tabs + diagram + panel) */
@@ -74,7 +72,7 @@ li::marker{color:var(--orange)}
 .tablist{display:flex;flex-direction:column;gap:8px}
 .tab{font:inherit;text-align:left;cursor:pointer;color:var(--text-2);background:transparent;border:1px solid var(--border);border-radius:10px;
   padding:9px 12px;font-size:14.5px;line-height:1.3;display:flex;gap:10px;align-items:center;transition:background .2s,border-color .2s,color .2s}
-.tab i{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700;width:24px;height:24px;border-radius:50%;flex:none;
+.tab i{font-style:normal;font-family:var(--body);font-size:12px;font-weight:700;width:24px;height:24px;border-radius:50%;flex:none;
   display:grid;place-items:center;background:var(--green-d);color:var(--green)}
 .tab:hover{border-color:rgba(217,72,15,.45);color:var(--text)}
 .tab.on{background:var(--green);border-color:var(--green);color:#fff}
@@ -91,13 +89,13 @@ li::marker{color:var(--orange)}
 .ring:hover{stroke:rgba(217,72,15,.45)}
 .ring.on{stroke:var(--green)}
 .core{fill:var(--green)}
-.svg-lbl{font-family:var(--mono);font-size:11px;font-weight:700;fill:var(--green);pointer-events:none}
+.svg-lbl{font-family:var(--body);font-size:11px;font-weight:700;fill:var(--green);pointer-events:none}
 .ring.on + .svg-lbl{fill:#fff}
-.core-t{font-family:var(--mono);font-size:10px;font-weight:700;fill:#fff;pointer-events:none}
+.core-t{font-family:var(--body);font-size:10px;font-weight:700;fill:#fff;pointer-events:none}
 .node{fill:var(--panel);stroke:var(--green);stroke-width:1.6;cursor:pointer;transition:fill .25s,stroke .25s}
 .node:hover{stroke:var(--orange)}
 .node.on{fill:var(--green)}
-.node-t{font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--green);pointer-events:none}
+.node-t{font-family:var(--body);font-size:13px;font-weight:700;fill:var(--green);pointer-events:none}
 .node.on + .node-t{fill:#fff}
 .spoke{stroke:rgba(29,58,110,.35);stroke-width:1.2;stroke-dasharray:3 4}
 /* prompt builder */
@@ -105,14 +103,14 @@ li::marker{color:var(--orange)}
 .builder h3{font-family:var(--display);font-weight:600;font-size:21px;margin:0 0 4px}
 .builder .hint{font-size:14px;color:var(--muted);margin-bottom:16px}
 .bgrid{display:grid;gap:12px}
-.bfield label{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+.bfield label{display:flex;gap:8px;align-items:center;font-family:var(--body);font-size:14px;letter-spacing:0;
   font-weight:700;margin-bottom:5px}
 .bfield label span{width:10px;height:10px;border-radius:50%}
 .bfield textarea{width:100%;font:inherit;font-size:14.5px;line-height:1.5;color:var(--text);background:var(--bg);border:1px solid var(--border);
   border-radius:8px;padding:9px 11px;resize:vertical;min-height:44px}
 .bfield textarea:focus{outline:2px solid var(--green);outline-offset:1px}
 .bout{margin-top:16px;border:1px solid var(--border);border-left:4px solid var(--orange);border-radius:10px;background:var(--bg);padding:14px 16px;
-  font-family:var(--mono);font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:var(--text)}
+  font-family:var(--body);font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:var(--text)}
 .bout em{font-style:normal;font-weight:700}
 .bactions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .btn{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;border-radius:999px;padding:8px 18px;border:1px solid var(--border);background:transparent;color:var(--text)}
@@ -126,7 +124,7 @@ li::marker{color:var(--orange)}
 .fb.o{stroke:var(--orange)}
 .fd{fill:var(--orange-d);stroke:var(--orange);stroke-width:1.6}
 .ft{font-family:var(--body);font-size:14.5px;font-weight:600;fill:var(--text);text-anchor:middle}
-.fs{font-family:var(--mono);font-size:11px;font-weight:700;fill:var(--orange);text-anchor:middle}
+.fs{font-family:var(--body);font-size:11px;font-weight:700;fill:var(--orange);text-anchor:middle}
 .fa{stroke:var(--green);stroke-width:2;fill:none}
 .fa.back{stroke:var(--orange);stroke-dasharray:7 6;animation:flow 1s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-26}}
