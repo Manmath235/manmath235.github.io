@@ -165,7 +165,7 @@
       if(panel.hidden){ say(LINES[PAGE]); set('sessionStorage', seenKey, '1'); }
     };
     /* wait until the project stage (home) or the six steps (skills) have been seen */
-    var brief = document.querySelector('.show, .path');
+    var brief = document.querySelector('.showcase, .path');
     if(brief && 'IntersectionObserver' in window){
       new IntersectionObserver(function(es, o){
         if(es[0].boundingClientRect.bottom < 0){ o.disconnect(); setTimeout(greet, 600); }
